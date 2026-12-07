@@ -2528,3 +2528,893 @@ animation:pulse 3s infinite;
 .code-matrix{font-size:6px;letter-spacing:.2px;}
 }
 </style>
+<!-- =====================================================
+ BLOODYBITCOIN // PURPLE AURA
+ Premium Mewtwo Visual Experience
+ ===================================================== -->
+
+<section id="bb-purple-aura">
+
+  <!-- Background -->
+  <div class="pa-background"></div>
+  <div class="pa-vignette"></div>
+  <div class="pa-stars"></div>
+
+  <!-- Particle canvas -->
+  <canvas id="pa-particles"></canvas>
+
+  <!-- Ambient light -->
+  <div class="pa-ambient"></div>
+  <div class="pa-light-beam pa-beam-one"></div>
+  <div class="pa-light-beam pa-beam-two"></div>
+
+  <!-- Main stage -->
+  <div class="pa-stage">
+
+    <!-- Massive purple aura -->
+    <div class="pa-aura pa-aura-outer"></div>
+    <div class="pa-aura pa-aura-middle"></div>
+    <div class="pa-aura pa-aura-inner"></div>
+    <div class="pa-core"></div>
+
+    <!-- Energy rings -->
+    <div class="pa-ring pa-ring-one"></div>
+    <div class="pa-ring pa-ring-two"></div>
+    <div class="pa-ring pa-ring-three"></div>
+
+    <!-- Energy orbit -->
+    <div class="pa-orbit">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Mewtwo image -->
+    <img
+      class="pa-mewtwo"
+      src="https://raw.githubusercontent.com/BloodyBitcoin/bloodybitcoin.github.io/refs/heads/main/IMG_6051.png"
+      alt="Mewtwo"
+      draggable="false"
+    />
+
+    <!-- Foreground particles -->
+    <div class="pa-foreground"></div>
+
+    <!-- Central glow -->
+    <div class="pa-floor-glow"></div>
+
+  </div>
+
+  <!-- Subtle brand signature -->
+  <div class="pa-signature">
+    <span>BLOODY</span><span>BITCOIN</span>
+  </div>
+
+</section>
+
+
+<style>
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+#bb-purple-aura {
+  --purple: #a020ff;
+  --violet: #7100ff;
+  --light-purple: #d6a0ff;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 780px;
+  overflow: hidden;
+  background: #030106;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 10px 35px;
+  margin-top: 55px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#bb-purple-aura * {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+#bb-purple-aura .pa-background {
+  position: absolute;
+  inset: -10%;
+  z-index: -5;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(100, 0, 180, .22),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 50% 80%,
+      rgba(95, 0, 180, .15),
+      transparent 40%
+    ),
+    #030106;
+
+  animation: pa-background-pulse 8s ease-in-out infinite alternate;
+}
+
+#bb-purple-aura .pa-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 30%,
+      rgba(0,0,0,.4) 72%,
+      #030106 110%
+    );
+}
+
+#bb-purple-aura .pa-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: .35;
+
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, white 99%, transparent),
+    radial-gradient(1px 1px at 80% 30%, #c98aff 99%, transparent),
+    radial-gradient(2px 2px at 40% 70%, white 99%, transparent),
+    radial-gradient(1px 1px at 65% 85%, #a855ff 99%, transparent),
+    radial-gradient(1px 1px at 90% 60%, white 99%, transparent);
+
+  background-size: 250px 250px;
+  animation: pa-stars-move 35s linear infinite;
+}
+
+
+/* =========================================
+   PARTICLE CANVAS
+========================================= */
+
+#bb-purple-aura #pa-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+/* =========================================
+   AMBIENT LIGHT
+========================================= */
+
+#bb-purple-aura .pa-ambient {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(139, 0, 255, .22),
+    rgba(95, 0, 180, .10) 40%,
+    transparent 70%
+  );
+
+  filter: blur(35px);
+  animation: pa-ambient 5s ease-in-out infinite alternate;
+}
+
+#bb-purple-aura .pa-light-beam {
+  position: absolute;
+  width: 2px;
+  height: 600px;
+  opacity: .18;
+  filter: blur(3px);
+  background: linear-gradient(
+    transparent,
+    #ae54ff,
+    #e2baff,
+    transparent
+  );
+  transform-origin: center;
+}
+
+#bb-purple-aura .pa-beam-one {
+  transform: rotate(35deg);
+  animation: pa-beam 8s ease-in-out infinite alternate;
+}
+
+#bb-purple-aura .pa-beam-two {
+  transform: rotate(-35deg);
+  animation: pa-beam 10s ease-in-out infinite alternate-reverse;
+}
+
+
+/* =========================================
+   MAIN STAGE
+========================================= */
+
+#bb-purple-aura .pa-stage {
+  position: relative;
+  z-index: 3;
+
+  width: min(100%, 900px);
+  height: min(78vw, 700px);
+  min-height: 440px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  perspective: 1000px;
+}
+
+
+/* =========================================
+   PURPLE AURA
+========================================= */
+
+#bb-purple-aura .pa-aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#bb-purple-aura .pa-aura-outer {
+  width: 95%;
+  aspect-ratio: 1;
+
+  background: radial-gradient(
+    circle,
+    transparent 20%,
+    rgba(107, 0, 255, .08) 40%,
+    rgba(145, 0, 255, .17) 53%,
+    transparent 72%
+  );
+
+  filter: blur(24px);
+  animation: pa-aura-breathe 5s ease-in-out infinite;
+}
+
+#bb-purple-aura .pa-aura-middle {
+  width: 76%;
+  aspect-ratio: 1;
+
+  background: radial-gradient(
+    circle,
+    rgba(150, 40, 255, .10),
+    rgba(125, 0, 255, .26) 40%,
+    rgba(100, 0, 200, .12) 60%,
+    transparent 75%
+  );
+
+  filter: blur(35px);
+  animation: pa-aura-breathe 3.8s ease-in-out infinite alternate;
+}
+
+#bb-purple-aura .pa-aura-inner {
+  width: 54%;
+  aspect-ratio: 1;
+
+  background: radial-gradient(
+    circle,
+    rgba(194, 110, 255, .35),
+    rgba(142, 25, 255, .27) 35%,
+    rgba(105, 0, 210, .08) 65%,
+    transparent 75%
+  );
+
+  filter: blur(25px);
+  animation: pa-inner-pulse 3s ease-in-out infinite;
+}
+
+#bb-purple-aura .pa-core {
+  position: absolute;
+  width: 35%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(230, 190, 255, .2),
+    rgba(162, 65, 255, .12) 40%,
+    transparent 70%
+  );
+
+  filter: blur(15px);
+  animation: pa-core-pulse 2.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   ENERGY RINGS
+========================================= */
+
+#bb-purple-aura .pa-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#bb-purple-aura .pa-ring-one {
+  width: 52%;
+  aspect-ratio: 1;
+
+  border: 1px solid rgba(202, 145, 255, .45);
+
+  box-shadow:
+    0 0 15px rgba(158, 65, 255, .45),
+    inset 0 0 20px rgba(158, 65, 255, .18);
+
+  animation: pa-ring-spin 16s linear infinite;
+}
+
+#bb-purple-aura .pa-ring-two {
+  width: 68%;
+  aspect-ratio: 1;
+
+  border: 1px dashed rgba(160, 70, 255, .38);
+
+  box-shadow: 0 0 20px rgba(145, 30, 255, .25);
+
+  animation: pa-ring-spin 25s linear infinite reverse;
+}
+
+#bb-purple-aura .pa-ring-three {
+  width: 83%;
+  aspect-ratio: 1;
+
+  border: 1px solid rgba(160, 70, 255, .16);
+
+  box-shadow: 0 0 35px rgba(145, 30, 255, .15);
+
+  animation: pa-ring-spin 38s linear infinite;
+}
+
+
+/* =========================================
+   ORBITING ENERGY POINTS
+========================================= */
+
+#bb-purple-aura .pa-orbit {
+  position: absolute;
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  animation: pa-ring-spin 20s linear infinite;
+}
+
+#bb-purple-aura .pa-orbit span {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+
+  background: #d5a0ff;
+
+  box-shadow:
+    0 0 8px #fff,
+    0 0 18px #bb64ff,
+    0 0 35px #9400ff;
+}
+
+#bb-purple-aura .pa-orbit span:nth-child(1) {
+  top: 0;
+  left: 50%;
+}
+
+#bb-purple-aura .pa-orbit span:nth-child(2) {
+  right: 0;
+  top: 50%;
+}
+
+#bb-purple-aura .pa-orbit span:nth-child(3) {
+  bottom: 0;
+  left: 50%;
+}
+
+#bb-purple-aura .pa-orbit span:nth-child(4) {
+  left: 0;
+  top: 50%;
+}
+
+
+/* =========================================
+   MEWTWO IMAGE
+========================================= */
+
+#bb-purple-aura .pa-mewtwo {
+  position: relative;
+  z-index: 5;
+
+  width: 76%;
+  height: 92%;
+
+  object-fit: contain;
+  object-position: center;
+
+  user-select: none;
+  -webkit-user-drag: none;
+
+  filter:
+    drop-shadow(0 0 12px rgba(210, 160, 255, .65))
+    drop-shadow(0 0 30px rgba(157, 40, 255, .75))
+    drop-shadow(0 0 75px rgba(110, 0, 255, .5));
+
+  animation: pa-mewtwo-float 5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   FOREGROUND PARTICLES
+========================================= */
+
+#bb-purple-aura .pa-foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#bb-purple-aura .pa-foreground span {
+  position: absolute;
+  border-radius: 50%;
+  background: #c78aff;
+
+  box-shadow:
+    0 0 7px #d7aaff,
+    0 0 16px #a020ff;
+
+  animation: pa-float-particle var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+
+/* =========================================
+   FLOOR LIGHT
+========================================= */
+
+#bb-purple-aura .pa-floor-glow {
+  position: absolute;
+  z-index: 1;
+  bottom: 5%;
+
+  width: 65%;
+  height: 55px;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(157, 45, 255, .65),
+    rgba(100, 0, 200, .25) 40%,
+    transparent 75%
+  );
+
+  filter: blur(25px);
+  animation: pa-floor-pulse 4s ease-in-out infinite;
+}
+
+
+/* =========================================
+   BRAND SIGNATURE
+========================================= */
+
+#bb-purple-aura .pa-signature {
+  position: relative;
+  z-index: 9;
+  margin-top: 10px;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 8px;
+
+  text-shadow: 0 0 18px rgba(160, 60, 255, .55);
+}
+
+#bb-purple-aura .pa-signature span:last-child {
+  color: #b56cff;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes pa-background-pulse {
+  from { transform: scale(1); opacity: .8; }
+  to { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes pa-stars-move {
+  from { background-position: 0 0; }
+  to { background-position: 250px 500px; }
+}
+
+@keyframes pa-ambient {
+  from { transform: scale(.85); opacity: .55; }
+  to { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes pa-aura-breathe {
+  0%, 100% { opacity: .55; transform: translate(-50%, -50%) scale(.92); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@keyframes pa-inner-pulse {
+  0%, 100% { opacity: .6; transform: translate(-50%, -50%) scale(.9); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.13); }
+}
+
+@keyframes pa-core-pulse {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
+
+@keyframes pa-ring-spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@keyframes pa-mewtwo-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-13px) scale(1.015);
+  }
+}
+
+@keyframes pa-float-particle {
+  0% {
+    transform: translate3d(0, 30px, 0) scale(.5);
+    opacity: 0;
+  }
+  15% { opacity: .9; }
+  85% { opacity: .7; }
+  100% {
+    transform: translate3d(var(--drift), -550px, 0) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes pa-floor-pulse {
+  0%, 100% { opacity: .5; transform: scaleX(.8); }
+  50% { opacity: 1; transform: scaleX(1.15); }
+}
+
+@keyframes pa-beam {
+  from { opacity: .06; }
+  to { opacity: .3; }
+}
+
+
+/* =========================================
+   MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 600px) {
+
+  #bb-purple-aura {
+    min-height: 620px;
+    padding: 25px 0;
+    margin-top: 35px;
+  }
+
+  #bb-purple-aura .pa-stage {
+    width: 100%;
+    height: 430px;
+    min-height: 430px;
+  }
+
+  #bb-purple-aura .pa-mewtwo {
+    width: 88%;
+    height: 90%;
+  }
+
+  #bb-purple-aura .pa-ring-one {
+    width: 58%;
+  }
+
+  #bb-purple-aura .pa-ring-two {
+    width: 76%;
+  }
+
+  #bb-purple-aura .pa-ring-three {
+    width: 94%;
+  }
+
+  #bb-purple-aura .pa-aura-outer {
+    width: 115%;
+  }
+
+  #bb-purple-aura .pa-aura-middle {
+    width: 90%;
+  }
+
+  #bb-purple-aura .pa-aura-inner {
+    width: 68%;
+  }
+
+  #bb-purple-aura .pa-signature {
+    font-size: 11px;
+    letter-spacing: 6px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  #bb-purple-aura *,
+  #bb-purple-aura *::before,
+  #bb-purple-aura *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+</style>
+
+
+<script>
+(function () {
+
+  const section = document.getElementById("bb-purple-aura");
+  if (!section || section.dataset.initialized) return;
+
+  section.dataset.initialized = "true";
+
+  const canvas = section.querySelector("#pa-particles");
+  const ctx = canvas.getContext("2d");
+
+  const foreground = section.querySelector(".pa-foreground");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let animationId;
+
+  const random = (min, max) =>
+    Math.random() * (max - min) + min;
+
+
+  // Canvas sizing
+
+  function resize() {
+
+    const rect = section.getBoundingClientRect();
+
+    width = rect.width;
+    height = rect.height;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  }
+
+
+  // Particle creation
+
+  function createParticles() {
+
+    const count = width < 600 ? 110 : 190;
+
+    particles = [];
+
+    for (let i = 0; i < count; i++) {
+
+      particles.push({
+
+        x: random(0, width),
+        y: random(0, height),
+
+        size: random(.5, 2.8),
+
+        speed: random(.15, .85),
+
+        drift: random(-.4, .4),
+
+        opacity: random(.2, .95),
+
+        phase: random(0, Math.PI * 2),
+
+        glow: Math.random() > .7
+
+      });
+
+    }
+
+  }
+
+
+  // Canvas animation
+
+  function drawParticles() {
+
+    if (!section.isConnected) {
+      cancelAnimationFrame(animationId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+
+    for (const p of particles) {
+
+      p.y -= p.speed;
+      p.x += p.drift + Math.sin(p.phase) * .15;
+      p.phase += .012;
+
+      if (p.y < -10) {
+        p.y = height + 10;
+        p.x = random(0, width);
+      }
+
+      if (p.x < -10) p.x = width + 10;
+      if (p.x > width + 10) p.x = -10;
+
+      const alpha = p.opacity *
+        (.65 + Math.sin(p.phase) * .35);
+
+      if (p.glow) {
+
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = "#a020ff";
+
+      } else {
+
+        ctx.shadowBlur = 5;
+        ctx.shadowColor = "#c78aff";
+
+      }
+
+      ctx.beginPath();
+
+      ctx.fillStyle = `rgba(194, 135, 255, ${alpha})`;
+
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+      ctx.fill();
+
+    }
+
+    ctx.shadowBlur = 0;
+
+    animationId = requestAnimationFrame(drawParticles);
+
+  }
+
+
+  // Foreground particles
+
+  function createForeground() {
+
+    const count = width < 600 ? 35 : 60;
+
+    for (let i = 0; i < count; i++) {
+
+      const particle = document.createElement("span");
+
+      const size = random(1, 4);
+
+      particle.style.width = size + "px";
+      particle.style.height = size + "px";
+
+      particle.style.left = random(0, 100) + "%";
+      particle.style.top = random(35, 100) + "%";
+
+      particle.style.setProperty(
+        "--duration",
+        random(5, 13) + "s"
+      );
+
+      particle.style.setProperty(
+        "--delay",
+        random(-13, 0) + "s"
+      );
+
+      particle.style.setProperty(
+        "--drift",
+        random(-65, 65) + "px"
+      );
+
+      foreground.appendChild(particle);
+
+    }
+
+  }
+
+
+  // Mouse parallax on desktop
+
+  const stage = section.querySelector(".pa-stage");
+  const image = section.querySelector(".pa-mewtwo");
+
+  if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+
+    section.addEventListener("pointermove", function (event) {
+
+      const rect = stage.getBoundingClientRect();
+
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+
+      image.style.translate =
+        `${x * 12}px ${y * 12}px`;
+
+    });
+
+    section.addEventListener("pointerleave", function () {
+
+      image.style.translate = "0 0";
+
+    });
+
+  }
+
+
+  // Initialize
+
+  resize();
+  createParticles();
+  createForeground();
+
+  if (!reducedMotion) {
+    drawParticles();
+  } else {
+    ctx.fillStyle = "rgba(194, 135, 255, .7)";
+    particles = [];
+  }
+
+
+  // Responsive resize
+
+  let resizeTimeout;
+
+  window.addEventListener("resize", function () {
+
+    clearTimeout(resizeTimeout);
+
+    resizeTimeout = setTimeout(function () {
+
+      resize();
+      createParticles();
+
+    }, 150);
+
+  });
+
+})();
+</script>
+
+<!-- END PURPLE AURA -->
