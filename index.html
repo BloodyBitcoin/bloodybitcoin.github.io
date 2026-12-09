@@ -3420,6 +3420,8 @@ animation:pulse 3s infinite;
 <!-- END PURPLE AURA -->
 
 <style>
+
+<style>
 /* ==================================================
    BLOODYBITCOIN — PHANTOM SHAPESHIFTER
 ================================================== */
@@ -3806,9 +3808,7 @@ animation:pulse 3s infinite;
   100% {opacity:0;transform:scale(2.5) rotate(90deg)}
 }
 
-/* ==================================================
-   NEU: ROTER PIXEL-DRACHE
-================================================== */
+/* ROTER PIXEL-DRACHE */
 
 .bb-dragon {
   position:absolute;
@@ -3883,9 +3883,7 @@ animation:pulse 3s infinite;
   100% {opacity:0;transform:scale(2.3)}
 }
 
-/* ==================================================
-   NEU: PIXEL-DÄMONENKAMPF
-================================================== */
+/* PIXEL-DÄMONENKAMPF */
 
 .bb-demon {
   position:absolute;
@@ -4007,7 +4005,7 @@ animation:pulse 3s infinite;
       <circle cx="50" cy="65" r="48" fill="none" stroke="#39ff14" stroke-width="2"/>
     </g>
 
-    <!-- BITCOIN KRONE — UNVERÄNDERT -->
+    <!-- BITCOIN KRONE -->
     <g class="ghost-crown" filter="url(#bbGhostGlow)">
       <path d="M20 31 L15 8 L34 20 L50 2 L66 20 L85 8 L80 31 Z"/>
       <text x="50" y="24" text-anchor="middle" fill="white" font-size="15" font-weight="bold">₿</text>
@@ -4355,27 +4353,22 @@ animation:pulse 3s infinite;
     }
   }
 
-  /* ==================================================
-     NEU: ROTER PIXEL-DRACHE
-  ================================================== */
+  /* ROTER PIXEL-DRACHE */
 
   const dragonSVG=`
   <svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
     <g stroke="#5b0000" stroke-width="3" stroke-linejoin="miter">
 
-      <!-- SCHWANZ -->
       <path fill="#b80000"
         d="M82 95 L55 105 L35 95 L17 108 L42 118 L65 115 L90 108 Z"/>
       <path fill="#ff2929"
         d="M36 105 L18 108 L34 116 L53 111 Z"/>
 
-      <!-- HINTERBEINE -->
       <path fill="#a90000"
         d="M91 111 L79 132 L65 139 L75 146 L94 140 L109 119 Z"/>
       <path fill="#ff3333"
         d="M133 108 L143 130 L159 137 L151 146 L132 140 L119 116 Z"/>
 
-      <!-- FLÜGEL HINTEN -->
       <g class="dragon-wing">
         <path fill="#690000"
           d="M105 77 L83 39 L55 15 L64 52 L38 35 L54 75 L78 99 Z"/>
@@ -4385,7 +4378,6 @@ animation:pulse 3s infinite;
           d="M82 48 L72 33 L76 63 Z"/>
       </g>
 
-      <!-- KÖRPER -->
       <path fill="#c40000"
         d="M76 79 L98 62 L132 64 L157 82 L151 112 L126 127 L91 117 L72 99 Z"/>
       <path fill="#ff3030"
@@ -4393,7 +4385,6 @@ animation:pulse 3s infinite;
       <path fill="#8b0000"
         d="M95 115 L122 119 L114 132 L96 127 Z"/>
 
-      <!-- VORDERFLÜGEL -->
       <g class="dragon-wing">
         <path fill="#8b0000"
           d="M111 77 L120 34 L151 8 L144 47 L177 26 L161 68 L139 91 Z"/>
@@ -4403,27 +4394,22 @@ animation:pulse 3s infinite;
           d="M133 56 L143 31 L140 59 Z"/>
       </g>
 
-      <!-- HALS UND KOPF -->
       <path fill="#d90000"
         d="M139 82 L155 59 L176 49 L194 56 L205 72 L191 88 L164 91 L151 103 Z"/>
       <path fill="#ff3636"
         d="M160 65 L179 55 L196 62 L187 75 L164 79 Z"/>
 
-      <!-- HÖRNER -->
       <path fill="#f3d7d7"
         d="M166 57 L157 34 L177 49 Z"/>
       <path fill="#f3d7d7"
         d="M185 54 L190 31 L198 59 Z"/>
 
-      <!-- AUGE -->
       <rect x="181" y="63" width="8" height="6" fill="#ffff00" stroke="none"/>
       <rect x="184" y="63" width="3" height="6" fill="#fff" stroke="none"/>
 
-      <!-- MAUL -->
       <path d="M190 82 L210 84 L198 91 L185 88 Z" fill="#250000"/>
       <path d="M198 85 L204 85 L200 89 Z" fill="#fff" stroke="none"/>
 
-      <!-- FEUER -->
       <g class="dragon-fire">
         <path fill="#ff2600"
           d="M205 84 L219 77 L214 88 L225 91 L210 96 L219 103 L199 96 Z"
@@ -4436,10 +4422,8 @@ animation:pulse 3s infinite;
           stroke="none"/>
       </g>
 
-      <!-- RÜCKENSTACHELN -->
       <path fill="#ff1717"
         d="M87 71 L91 53 L101 68 L110 47 L118 67 L130 51 L135 72 Z"/>
-
     </g>
   </svg>`;
 
@@ -4479,50 +4463,39 @@ animation:pulse 3s infinite;
     },4900);
   }
 
-  /* ==================================================
-     NEU: DÄMONENKAMPF
-  ================================================== */
+  /* PIXEL-DÄMONENKAMPF */
 
   const demonSVG=`
   <svg viewBox="0 0 100 125" xmlns="http://www.w3.org/2000/svg">
     <g stroke="#3b0000" stroke-width="3" stroke-linejoin="miter">
 
-      <!-- HÖRNER -->
       <path fill="#e5d4d4" d="M25 35 L8 3 L38 25 Z"/>
       <path fill="#e5d4d4" d="M72 28 L94 2 L82 40 Z"/>
 
-      <!-- KÖRPER -->
       <path fill="#710000"
         d="M25 34 L75 34 L88 66 L80 102 L65 115 L35 115 L20 100 L12 65 Z"/>
       <path fill="#c00000"
         d="M29 43 L70 43 L78 70 L69 97 L50 108 L31 97 L22 70 Z"/>
 
-      <!-- SCHULTERN -->
       <path fill="#4a0000" d="M16 48 L3 60 L15 78 L28 68 Z"/>
       <path fill="#4a0000" d="M84 48 L97 60 L85 78 L72 68 Z"/>
 
-      <!-- ARME -->
       <path fill="#a50000" d="M15 68 L5 91 L15 97 L29 75 Z"/>
       <path fill="#a50000" d="M85 68 L95 91 L85 97 L71 75 Z"/>
 
-      <!-- KRALLEN -->
       <path fill="#eee" d="M8 92 L2 105 L14 99 Z"/>
       <path fill="#eee" d="M92 92 L98 105 L86 99 Z"/>
 
-      <!-- AUGEN -->
       <path fill="#ffff00" stroke="none" d="M29 59 L44 55 L43 66 L29 68 Z"/>
       <path fill="#ffff00" stroke="none" d="M56 55 L71 59 L71 68 L57 66 Z"/>
       <path fill="#ff3b00" stroke="none" d="M35 59 L39 59 L39 66 L35 66 Z"/>
       <path fill="#ff3b00" stroke="none" d="M62 59 L66 59 L66 66 L62 66 Z"/>
 
-      <!-- MAUL -->
       <path fill="#210000" d="M32 79 L68 79 L61 96 L39 96 Z"/>
       <path fill="#fff" stroke="none" d="M36 79 L43 79 L40 88 Z"/>
       <path fill="#fff" stroke="none" d="M57 79 L64 79 L60 88 Z"/>
 
-      <!-- BRUST -->
       <path fill="#ff2020" d="M43 94 L50 85 L57 94 L50 103 Z" stroke="none"/>
-
     </g>
   </svg>`;
 
@@ -4536,14 +4509,13 @@ animation:pulse 3s infinite;
     const centerY=y+45;
     const demons=[];
 
-    // Drei Dämonen erscheinen rund um den Geist.
     for(let i=0;i<3;i++) {
       const demon=document.createElement("div");
       demon.className="bb-demon";
       demon.innerHTML=demonSVG;
 
       const side=i===0?-1:i===1?1:0;
-      const offsetX=side*170+(i===2?0:0);
+      const offsetX=side*170;
 
       demon.style.left=(centerX+offsetX-50)+"px";
       demon.style.top=(centerY+(i===2?-125:15)-60)+"px";
@@ -4559,7 +4531,6 @@ animation:pulse 3s infinite;
       );
     }
 
-    // Der Geist nimmt seine Sense und schlägt zu.
     setTimeout(()=>{
       showMessage("NEON REAPER — ATTACK!",1800);
       weapon.innerHTML=scytheSVG;
@@ -4576,7 +4547,6 @@ animation:pulse 3s infinite;
       addParticles(centerX,centerY,55,"#39ff14");
     },650);
 
-    // Erster Treffer.
     setTimeout(()=>{
       if(demons[0]) {
         const d=demons[0];
@@ -4593,7 +4563,6 @@ animation:pulse 3s infinite;
       }
     },1250);
 
-    // Zweiter Treffer mit dem Schwert.
     setTimeout(()=>{
       showMessage("PHANTOM BLADE — DOUBLE STRIKE!",1800);
 
@@ -4614,7 +4583,6 @@ animation:pulse 3s infinite;
       spawnEffect("bb-battle-text","DOUBLE HIT!",20,-115);
     },2050);
 
-    // Der letzte Dämon wird mit einem finalen Sense-Schlag besiegt.
     setTimeout(()=>{
       showMessage("FINAL EXECUTION!",1800);
 
@@ -4643,7 +4611,6 @@ animation:pulse 3s infinite;
       spawnEffect("bb-battle-text","DEMON DESTROYED!",0,-155);
     },3000);
 
-    // Abschluss der Schlacht.
     setTimeout(()=>{
       weapon.classList.remove("swing");
       trail.classList.remove("active");
@@ -4660,7 +4627,7 @@ animation:pulse 3s infinite;
     },4100);
   }
 
-  /* DIE SPEZIALEFFEKTE */
+  /* SPEZIALEFFEKTE */
 
   function scythe() {
     transformTo("reaper");
@@ -4754,8 +4721,6 @@ animation:pulse 3s infinite;
     }
   }
 
-  /* NEUE ANIMATIONEN SIND HIER INTEGRIERT */
-
   const specialEffects=[
     scythe,
     fire,
@@ -4804,6 +4769,7 @@ animation:pulse 3s infinite;
   function animate(now) {
     pageHeight=getPageHeight();
 
+    const ghostHeight=ghost.offsetHeight;
     const half=ghost.offsetWidth/2;
 
     if(!reducedMotion) {
@@ -4811,15 +4777,26 @@ animation:pulse 3s infinite;
       y+=vy;
     }
 
+    /* HORIZONTALE BEWEGUNG */
+
     if(x>=width-half || x<=half) {
       vx*=-1;
       x=Math.max(half,Math.min(width-half,x));
       addParticles(x,y,20);
     }
 
-    if(y>=pageHeight-100 || y<=100) {
+    /* VERTIKALE BEWEGUNG:
+       VON GANZ OBEN BIS GANZ UNTEN UND ZURÜCK */
+
+    const topLimit=ghostHeight/2+10;
+    const bottomLimit=Math.max(
+      topLimit,
+      pageHeight-ghostHeight/2-10
+    );
+
+    if(y>=bottomLimit || y<=topLimit) {
       vy*=-1;
-      y=Math.max(100,Math.min(pageHeight-100,y));
+      y=Math.max(topLimit,Math.min(bottomLimit,y));
       addParticles(x,y,20);
     }
 
@@ -4851,7 +4828,10 @@ animation:pulse 3s infinite;
   resize();
 
   pageHeight=getPageHeight();
-  y=100+Math.random()*Math.max(20,pageHeight-200);
+
+  // Geist startet ganz oben und bewegt sich zunächst nach unten.
+  y=ghost.offsetHeight/2+10;
+  vy=Math.abs(vy);
 
   requestAnimationFrame(animate);
 
