@@ -3418,3 +3418,541 @@ animation:pulse 3s infinite;
 </script>
 
 <!-- END PURPLE AURA -->
+
+<style>
+#bb-ghost {
+  position: absolute;
+  left: 120px;
+  top: 250px;
+  width: 76px;
+  height: 90px;
+  z-index: 999999;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  transform-origin: center;
+  filter: drop-shadow(0 0 12px #a855f7);
+  will-change: transform, left, top;
+}
+#bb-ghost svg { width:100%;height:100%;overflow:visible; }
+#bb-message {
+  position:absolute;left:50%;bottom:100%;
+  transform:translateX(-50%);
+  margin-bottom:8px;
+  background:rgba(15,5,30,.96);
+  color:#e9caff;border:1px solid #a855f7;
+  border-radius:12px;padding:9px 13px;
+  font:bold 12px Arial;white-space:nowrap;
+  box-shadow:0 0 18px #9333ea;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+#bb-message.show {opacity:1;}
+#bb-particles {
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:999998;pointer-events:none;
+}
+#bb-effects {
+  position:absolute;inset:0;z-index:1000000;
+  pointer-events:none;overflow:visible;
+}
+.bb-effect {
+  position:absolute;pointer-events:none;
+  transform:translate(-50%,-50%);
+  transform-origin:center;
+  font-family:Arial,sans-serif;
+  text-align:center;white-space:nowrap;
+}
+
+/* 1 - NEON SENSE */
+.bb-scythe {
+  font-size:78px;
+  filter:drop-shadow(0 0 8px #39ff14) drop-shadow(0 0 20px #39ff14);
+  animation:bbScythe 1.4s ease-out forwards;
+}
+@keyframes bbScythe {
+  0%{transform:rotate(-120deg) scale(.1);opacity:0}
+  25%{transform:rotate(0) scale(1.3);opacity:1}
+  70%{transform:rotate(90deg) scale(1.2);opacity:1}
+  100%{transform:rotate(180deg) scale(.1);opacity:0}
+}
+
+/* 2 - FIRE */
+.bb-fire {
+  font-size:90px;animation:bbFire 2.2s ease-out forwards;
+  filter:drop-shadow(0 0 18px #ff4d00);
+}
+@keyframes bbFire {
+  0%{opacity:0;transform:scale(.2)}
+  20%{opacity:1;transform:scale(1.4)}
+  55%{opacity:1;transform:scale(1.1) rotate(8deg)}
+  100%{opacity:0;transform:scale(1.7) translateY(-45px)}
+}
+
+/* 3 - GIANT */
+.bb-giant {
+  font-size:110px;color:#d8b4fe;
+  text-shadow:0 0 15px #a855f7,0 0 35px #7e22ce;
+  animation:bbGiant 2s ease-in-out forwards;
+}
+@keyframes bbGiant {
+  0%{opacity:0;transform:scale(.1)}
+  35%{opacity:1;transform:scale(1.5)}
+  70%{opacity:1;transform:scale(1.5)}
+  100%{opacity:0;transform:scale(.1)}
+}
+
+/* 4 - MAGIC */
+.bb-magic {
+  width:180px;height:180px;
+  border:4px solid #c084fc;border-radius:50%;
+  box-shadow:0 0 15px #a855f7,inset 0 0 25px #9333ea;
+  animation:bbMagic 2.4s ease-out forwards;
+}
+.bb-magic::before {
+  content:"✦  ₿  ✦  ✧";
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  color:#e9d5ff;font-size:25px;
+}
+.bb-magic::after {
+  content:"";position:absolute;inset:18px;
+  border:2px dashed #c084fc;border-radius:50%;
+}
+@keyframes bbMagic {
+  0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.1)}
+  25%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-50%) rotate(360deg) scale(1.8)}
+}
+
+/* 5 - LIGHTNING */
+.bb-lightning {
+  font-size:95px;color:#39ff14;
+  filter:drop-shadow(0 0 15px #39ff14);
+  animation:bbLightning .9s steps(2) forwards;
+}
+@keyframes bbLightning {
+  0%{opacity:0;transform:scale(.2) rotate(-30deg)}
+  15%,35%,55%{opacity:1}
+  25%,45%{opacity:.1}
+  100%{opacity:0;transform:scale(1.8) rotate(20deg)}
+}
+
+/* 6 - GLITCH */
+.bb-glitch {
+  font-size:75px;color:#fff;
+  text-shadow:5px 0 #39ff14,-5px 0 #ff00de;
+  animation:bbGlitch .8s steps(2) forwards;
+}
+@keyframes bbGlitch {
+  0%{opacity:0;transform:translate(-50%,-50%) skew(0)}
+  20%{opacity:1;transform:translate(-55%,-50%) skew(20deg)}
+  40%{transform:translate(-45%,-50%) skew(-20deg)}
+  60%{transform:translate(-50%,-50%) scaleX(1.4)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}
+}
+
+/* 7 - SPIN */
+.bb-spin {
+  font-size:75px;animation:bbSpin 1.7s ease-in-out forwards;
+  filter:drop-shadow(0 0 15px #c084fc);
+}
+@keyframes bbSpin {
+  0%{opacity:0;transform:rotate(0) scale(.2)}
+  30%{opacity:1}
+  100%{opacity:0;transform:rotate(1080deg) scale(1.5)}
+}
+
+/* 8 - CLONES */
+.bb-clone {
+  font-size:45px;filter:drop-shadow(0 0 12px #a855f7);
+  animation:bbClone 1.8s ease-out forwards;
+}
+@keyframes bbClone {
+  0%{opacity:0;transform:scale(.2)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.7)}
+}
+
+/* 9 - BITCOIN RAIN */
+.bb-coin {
+  font-size:25px;color:#c084fc;
+  text-shadow:0 0 12px #a855f7;
+  animation:bbCoin 2.4s linear forwards;
+}
+@keyframes bbCoin {
+  0%{opacity:0;transform:translateY(-30px) rotate(0)}
+  10%{opacity:1}
+  100%{opacity:0;transform:translateY(260px) rotate(720deg)}
+}
+
+/* 10 - SUPERNOVA */
+.bb-supernova {
+  width:30px;height:30px;border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 25px 15px #c084fc,
+    0 0 65px 35px #9333ea,0 0 110px 55px #581c87;
+  animation:bbNova 1.6s ease-out forwards;
+}
+@keyframes bbNova {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+  30%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(5)}
+}
+
+/* RARE EVENT */
+.bb-rare {
+  font-size:100px;color:white;
+  text-shadow:0 0 20px white,0 0 50px #a855f7;
+  animation:bbRare 2s ease-out forwards;
+}
+@keyframes bbRare {
+  0%{opacity:0;transform:scale(.1) rotate(-90deg)}
+  30%{opacity:1;transform:scale(1.7) rotate(0)}
+  70%{opacity:1;transform:scale(1.4) rotate(10deg)}
+  100%{opacity:0;transform:scale(2.5) rotate(90deg)}
+}
+</style>
+
+<canvas id="bb-particles"></canvas>
+<div id="bb-effects"></div>
+
+<div id="bb-ghost">
+  <div id="bb-message"></div>
+  <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="ghostGlow">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <linearGradient id="ghostBody" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff"/>
+        <stop offset="65%" stop-color="#e9ddff"/>
+        <stop offset="100%" stop-color="#a78bfa"/>
+      </linearGradient>
+    </defs>
+
+    <g filter="url(#ghostGlow)">
+      <path d="M22 30 L18 9 L34 20 L50 3 L66 20 L82 9 L78 31 Z"
+        fill="#a855f7" stroke="#e9d5ff" stroke-width="2.5"
+        stroke-linejoin="round"/>
+      <text x="50" y="24" text-anchor="middle"
+        font-size="16" font-weight="bold" fill="white">₿</text>
+    </g>
+
+    <path d="M50 25 C25 25 14 43 14 66 L14 91
+      Q22 82 30 92 Q39 82 48 92
+      Q58 82 68 92 Q77 82 86 91
+      L86 66 C86 43 75 25 50 25Z"
+      fill="url(#ghostBody)" stroke="#c4a5ff"
+      stroke-width="2.5" filter="url(#ghostGlow)"/>
+
+    <ellipse cx="37" cy="58" rx="5.5" ry="8" fill="#24103d"/>
+    <ellipse cx="63" cy="58" rx="5.5" ry="8" fill="#24103d"/>
+    <path d="M42 70 Q50 78 58 70"
+      fill="none" stroke="#24103d"
+      stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<script>
+(() => {
+  const ghost = document.getElementById("bb-ghost");
+  const message = document.getElementById("bb-message");
+  const canvas = document.getElementById("bb-particles");
+  const effects = document.getElementById("bb-effects");
+  const ctx = canvas.getContext("2d");
+
+  if (!ghost || !canvas || !effects || !ctx) return;
+
+  let width = innerWidth;
+  let height = innerHeight;
+  let pageHeight = 0;
+  let x = 120, y = 250;
+  let vx = 0.75, vy = 0.65;
+  let angle = 0;
+  let danceUntil = 0;
+  let invisibleUntil = 0;
+  let messageTimer;
+
+  const size = 76;
+  const particles = [];
+
+  const messages = [
+    "Bitcoin is the future. ₿",
+    "Welcome to the Purple Era 💜",
+    "Stack sats, stay strong!",
+    "The ghost is watching you...",
+    "Only legends understand Bitcoin.",
+    "BloodyBitcoin has entered the chat.",
+    "Stay hungry. Stay bullish.",
+    "₿eyond the ordinary.",
+    "Fear nothing. Trust Bitcoin."
+  ];
+
+  function getPageHeight() {
+    return Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight,
+      document.body.offsetHeight,
+      innerHeight
+    );
+  }
+
+  function resize() {
+    width = innerWidth;
+    height = innerHeight;
+    pageHeight = getPageHeight();
+
+    const ratio = devicePixelRatio || 1;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  addEventListener("resize", resize);
+
+  const observer = new MutationObserver(() => {
+    pageHeight = getPageHeight();
+  });
+
+  observer.observe(document.body, {
+    childList:true,
+    subtree:true,
+    attributes:true
+  });
+
+  function showMessage(text, duration=2600) {
+    message.textContent = text;
+    message.classList.add("show");
+    clearTimeout(messageTimer);
+    messageTimer = setTimeout(
+      () => message.classList.remove("show"), duration
+    );
+  }
+
+  function addParticles(px, py, amount=20) {
+    for (let i=0; i<amount; i++) {
+      const a = Math.random()*Math.PI*2;
+      const speed = 1+Math.random()*3;
+      particles.push({
+        x:px,y:py,
+        vx:Math.cos(a)*speed,
+        vy:Math.sin(a)*speed,
+        life:35+Math.random()*25,
+        size:2+Math.random()*4
+      });
+    }
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0,0,width,height);
+    const scrollY = window.scrollY;
+
+    for (let i=particles.length-1;i>=0;i--) {
+      const p=particles[i];
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.life--;
+
+      if (p.life<=0) {
+        particles.splice(i,1);
+        continue;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x,p.y-scrollY,p.size,0,Math.PI*2);
+      ctx.fillStyle=`rgba(192,132,252,${p.life/60})`;
+      ctx.shadowBlur=12;
+      ctx.shadowColor="#a855f7";
+      ctx.fill();
+    }
+  }
+
+  function spawnEffect(className,content,offsetX=0,offsetY=0) {
+    const el=document.createElement("div");
+    el.className="bb-effect "+className;
+    el.textContent=content;
+    el.style.left=(x+offsetX)+"px";
+    el.style.top=(y+offsetY)+"px";
+    effects.appendChild(el);
+    setTimeout(()=>el.remove(),3000);
+  }
+
+  function teleport() {
+    addParticles(x,y,35);
+    x=45+Math.random()*Math.max(20,width-90);
+    y=60+Math.random()*Math.max(20,pageHeight-120);
+    addParticles(x,y,35);
+    showMessage("BOOM! Teleportation! 👻");
+  }
+
+  function rareEvent() {
+    showMessage("ULTRA RARE! BITCOIN KING! 👑",4500);
+    spawnEffect("bb-rare","👑");
+    for(let i=0;i<4;i++) {
+      setTimeout(()=>addParticles(x,y,100),i*250);
+    }
+  }
+
+  function scythe() {
+    spawnEffect("bb-scythe","⚔️",0,-25);
+    showMessage("NEON SCYTHE ACTIVATED! ☠️");
+    ghost.style.filter="drop-shadow(0 0 22px #39ff14)";
+    setTimeout(()=>ghost.style.filter="drop-shadow(0 0 12px #a855f7)",1400);
+  }
+
+  function fire() {
+    spawnEffect("bb-fire","🔥");
+    showMessage("PURPLE FIRE MODE!");
+    ghost.style.filter="drop-shadow(0 0 25px #ff4d00)";
+    setTimeout(()=>ghost.style.filter="drop-shadow(0 0 12px #a855f7)",2200);
+  }
+
+  function giant() {
+    spawnEffect("bb-giant","👻");
+    showMessage("GHOST GIANT!");
+  }
+
+  function magic() {
+    spawnEffect("bb-magic","");
+    showMessage("DARK BITCOIN MAGIC! ✨");
+    addParticles(x,y,55);
+  }
+
+  function lightning() {
+    spawnEffect("bb-lightning","ϟ");
+    showMessage("LIGHTNING STRIKE!");
+    addParticles(x,y,45);
+  }
+
+  function glitch() {
+    spawnEffect("bb-glitch","👻");
+    showMessage("SYSTEM ERROR... GHOST.EXE");
+  }
+
+  function spin() {
+    spawnEffect("bb-spin","🌀");
+    showMessage("DIMENSIONAL SPIN!");
+  }
+
+  function clones() {
+    showMessage("GHOST ARMY SUMMONED!");
+    for(let i=0;i<5;i++) {
+      spawnEffect("bb-clone","👻",
+        (Math.random()-.5)*170,
+        (Math.random()-.5)*130
+      );
+    }
+  }
+
+  function coinRain() {
+    showMessage("BITCOIN RAIN! ₿");
+    for(let i=0;i<18;i++) {
+      const el=document.createElement("div");
+      el.className="bb-effect bb-coin";
+      el.textContent="₿";
+      el.style.left=(x+(Math.random()-.5)*350)+"px";
+      el.style.top=(y-100-Math.random()*150)+"px";
+      effects.appendChild(el);
+      setTimeout(()=>el.remove(),2600);
+    }
+  }
+
+  function supernova() {
+    spawnEffect("bb-supernova","");
+    showMessage("PURPLE SUPERNOVA! 💜",3500);
+    for(let i=0;i<5;i++) {
+      setTimeout(()=>addParticles(x,y,45),i*150);
+    }
+  }
+
+  const specialEffects=[
+    scythe,fire,giant,magic,lightning,
+    glitch,spin,clones,coinRain,supernova
+  ];
+
+  ghost.addEventListener("click",()=>{
+    const roll=Math.random();
+
+    if(roll<.01) {
+      rareEvent();
+      return;
+    }
+    if(roll<.12) {
+      teleport();
+      return;
+    }
+    if(roll<.18) {
+      danceUntil=performance.now()+2200;
+      showMessage("BITCOIN DANCE! 💃");
+      return;
+    }
+
+    specialEffects[
+      Math.floor(Math.random()*specialEffects.length)
+    ]();
+  });
+
+  function surprise() {
+    if(Math.random()<.18) {
+      invisibleUntil=performance.now()+2200;
+      showMessage("Where did I go? 👀");
+    } else if(Math.random()<.35) {
+      showMessage("₿",1800);
+      addParticles(x,y,25);
+    }
+  }
+
+  setInterval(surprise,18000);
+
+  function animate(now) {
+    pageHeight=getPageHeight();
+    const half=size/2;
+
+    x+=vx;
+    y+=vy;
+
+    if(x>=width-half || x<=half) {
+      vx*=-1;
+      x=Math.max(half,Math.min(width-half,x));
+      addParticles(x,y,22);
+    }
+
+    if(y>=pageHeight-half || y<=half) {
+      vy*=-1;
+      y=Math.max(half,Math.min(pageHeight-half,y));
+      addParticles(x,y,22);
+    }
+
+    angle+=.018;
+    let rotation=Math.sin(angle)*7;
+    let scale=1+Math.sin(angle*2)*.035;
+
+    if(now<danceUntil) {
+      rotation+=Math.sin(now*.025)*28;
+      scale*=1+Math.abs(Math.sin(now*.025))*.16;
+    }
+
+    ghost.style.transform=
+      `translate(-50%,-50%) rotate(${rotation}deg) scale(${scale})`;
+
+    ghost.style.left=x+"px";
+    ghost.style.top=y+"px";
+    ghost.style.opacity=now<invisibleUntil?"0":"1";
+
+    drawParticles();
+    requestAnimationFrame(animate);
+  }
+
+  resize();
+  pageHeight=getPageHeight();
+  y=80+Math.random()*Math.max(20,pageHeight-160);
+
+  requestAnimationFrame(animate);
+})();
+</script>
