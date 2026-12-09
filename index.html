@@ -3421,23 +3421,25 @@ animation:pulse 3s infinite;
 
 
 <style>
-/* ==================================================
-   BLOODYBITCOIN — PHANTOM SHAPESHIFTER
-================================================== */
+
+<style>
+/* =========================================
+   BLOODYBITCOIN PHANTOM — ACTION ENGINE
+========================================= */
 
 #bb-ghost {
-  position:absolute;
-  left:120px;
-  top:250px;
-  width:90px;
-  height:110px;
-  z-index:999997;
+  position:fixed;
+  left:50vw;
+  top:50vh;
+  width:100px;
+  height:120px;
+  z-index:999990;
+  pointer-events:auto;
   cursor:pointer;
   user-select:none;
-  pointer-events:auto;
   transform-origin:center;
-  filter:drop-shadow(0 0 16px #a855f7);
-  will-change:transform,left,top;
+  filter:drop-shadow(0 0 18px #a855f7);
+  will-change:transform;
 }
 
 #bb-ghost svg {
@@ -3446,69 +3448,19 @@ animation:pulse 3s infinite;
   overflow:visible;
 }
 
-#bb-message {
-  position:absolute;
-  left:50%;
-  bottom:100%;
-  transform:translateX(-50%);
-  margin-bottom:12px;
-  background:rgba(12,4,28,.97);
-  color:#e9d5ff;
-  border:1px solid #a855f7;
-  border-radius:12px;
-  padding:9px 13px;
-  font:bold 12px Arial;
-  white-space:nowrap;
-  box-shadow:0 0 22px #9333ea;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .25s;
-}
-
-#bb-message.show {opacity:1}
-
-#bb-particles {
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:999996;
-  pointer-events:none;
-}
-
-#bb-effects {
-  position:absolute;
-  top:0;
-  left:0;
-  width:0;
-  height:0;
-  z-index:999998;
-  pointer-events:none;
-  overflow:visible;
-}
-
-.bb-effect {
-  position:absolute;
-  pointer-events:none;
-  transform:translate(-50%,-50%);
-}
-
-/* GEISTERKÖRPER */
-
 #bb-ghost .ghost-body {
   fill:url(#bbGhostGradient);
-  stroke:#d8b4fe;
+  stroke:#e9d5ff;
   stroke-width:2.5;
 }
 
 #bb-ghost .ghost-crown {
-  fill:#a855f7;
+  fill:#8b2be2;
   stroke:#f0abfc;
   stroke-width:2.5;
 }
 
 #bb-ghost .ghost-eyes {fill:#25103f}
-
 #bb-ghost .ghost-mouth {
   fill:none;
   stroke:#25103f;
@@ -3516,311 +3468,273 @@ animation:pulse 3s infinite;
   stroke-linecap:round;
 }
 
-/* PHANTOM */
-
-#bb-ghost.form-phantom {
-  filter:drop-shadow(0 0 16px #a855f7);
-}
-
-/* REAPER */
-
 #bb-ghost.form-reaper {
-  filter:drop-shadow(0 0 18px #39ff14)
-         drop-shadow(0 0 25px #39ff14);
+  filter:drop-shadow(0 0 20px #39ff14)
+         drop-shadow(0 0 35px #39ff14);
 }
-
 #bb-ghost.form-reaper .ghost-body {
-  fill:#171b28;
+  fill:#14251a;
   stroke:#39ff14;
 }
-
-#bb-ghost.form-reaper .ghost-eyes {
-  fill:#39ff14;
-}
-
-#bb-ghost.form-reaper .ghost-crown {
-  fill:#173d20;
-  stroke:#39ff14;
-}
-
-/* INFERNO */
+#bb-ghost.form-reaper .ghost-eyes {fill:#39ff14}
 
 #bb-ghost.form-inferno {
-  filter:drop-shadow(0 0 22px #a020ff)
-         drop-shadow(0 0 14px #ff3b9d);
+  filter:drop-shadow(0 0 24px #ff39c8);
 }
-
 #bb-ghost.form-inferno .ghost-body {
-  fill:#34104d;
-  stroke:#ff67dc;
+  fill:#39104c;
+  stroke:#ff57d2;
 }
-
-#bb-ghost.form-inferno .ghost-eyes {
-  fill:#ff4dce;
-}
-
-/* COSMIC */
+#bb-ghost.form-inferno .ghost-eyes {fill:#ff4dce}
 
 #bb-ghost.form-cosmic {
-  filter:drop-shadow(0 0 22px #8b5cf6);
+  filter:drop-shadow(0 0 25px #8b5cf6);
 }
-
 #bb-ghost.form-cosmic .ghost-body {
   fill:#21104e;
   stroke:#c4b5fd;
 }
 
-/* CYBER */
-
 #bb-ghost.form-cyber {
-  filter:drop-shadow(0 0 18px #00f5ff);
+  filter:drop-shadow(0 0 22px #00f5ff);
 }
-
 #bb-ghost.form-cyber .ghost-body {
   fill:#092b40;
   stroke:#00f5ff;
 }
-
-#bb-ghost.form-cyber .ghost-eyes {
-  fill:#00f5ff;
-}
-
-/* PHANTOM KING */
+#bb-ghost.form-cyber .ghost-eyes {fill:#00f5ff}
 
 #bb-ghost.form-king {
-  width:112px;
-  height:130px;
-  filter:drop-shadow(0 0 25px #c084fc)
-         drop-shadow(0 0 35px #7e22ce);
+  width:120px;
+  height:140px;
+  filter:drop-shadow(0 0 30px #c084fc)
+         drop-shadow(0 0 50px #7e22ce);
 }
-
 #bb-ghost.form-king .ghost-body {
   fill:#32105c;
-  stroke:#e9d5ff;
+  stroke:#f0abfc;
   stroke-width:3;
 }
-
 #bb-ghost.form-king .ghost-crown {
   fill:#6b21a8;
-  stroke:#f5d0fe;
+  stroke:#fff;
   stroke-width:3;
 }
 
-/* VERWANDLUNG */
-
-#bb-ghost.transforming {
-  animation:bbTransform .85s ease-in-out;
+#bb-ghost.form-phantom {
+  filter:drop-shadow(0 0 18px #a855f7);
 }
 
-@keyframes bbTransform {
-  0% {filter:brightness(1);transform:scale(1)}
-  30% {filter:brightness(3) blur(2px);transform:scale(.6) rotate(25deg)}
-  55% {filter:brightness(4) blur(5px);transform:scale(1.5) rotate(-25deg)}
-  100% {filter:brightness(1);transform:scale(1) rotate(0)}
-}
-
-/* PIXEL-WAFFEN */
-
-.bb-weapon {
+#bb-message {
   position:absolute;
-  width:125px;
-  height:155px;
-  left:35px;
-  top:-35px;
+  left:50%;
+  bottom:100%;
+  transform:translateX(-50%);
+  margin-bottom:12px;
+  padding:9px 13px;
+  color:white;
+  background:rgba(12,4,28,.96);
+  border:1px solid #a855f7;
+  border-radius:12px;
+  font:bold 12px Arial;
+  white-space:nowrap;
+  box-shadow:0 0 22px #9333ea;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s;
+}
+#bb-message.show {opacity:1}
+
+#bb-particles {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:999991;
+  pointer-events:none;
+}
+
+#bb-action-layer {
+  position:fixed;
+  inset:0;
+  z-index:999992;
+  pointer-events:none;
+  overflow:hidden;
+  contain:layout style;
+}
+
+.bb-action {
+  position:absolute;
+  left:50%;
+  top:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+}
+
+/* PIXEL SENSE */
+
+.bb-scythe {
+  width:min(65vw,390px);
+  height:min(75vh,470px);
+  filter:drop-shadow(0 0 12px #39ff14)
+         drop-shadow(0 0 30px #39ff14);
   transform-origin:75% 85%;
-  opacity:0;
-  pointer-events:none;
-  filter:drop-shadow(0 0 8px #39ff14)
-         drop-shadow(0 0 22px #39ff14);
+  animation:bbScytheAttack .95s cubic-bezier(.15,.8,.2,1) forwards;
 }
 
-.bb-weapon svg {
-  width:100%;
-  height:100%;
-  overflow:visible;
-  shape-rendering:crispEdges;
-}
-
-.bb-weapon.swing {
-  opacity:1;
-  animation:bbWeaponSwing 1.15s cubic-bezier(.2,.8,.2,1) forwards;
-}
-
-@keyframes bbWeaponSwing {
-  0% {opacity:0;transform:rotate(-125deg) scale(.5)}
-  20% {opacity:1;transform:rotate(-65deg) scale(1.15)}
-  58% {opacity:1;transform:rotate(95deg) scale(1.25)}
-  72% {opacity:1;transform:rotate(125deg) scale(1.1)}
-  100% {opacity:0;transform:rotate(180deg) scale(.7)}
-}
-
-/* LEUCHTSPUR */
-
-.bb-trail {
-  position:absolute;
-  left:-55px;
-  top:-60px;
-  width:210px;
-  height:210px;
-  opacity:0;
-  pointer-events:none;
-}
-
-.bb-trail svg {
+.bb-scythe svg,
+.bb-sword svg,
+.bb-energyball svg {
   width:100%;
   height:100%;
   overflow:visible;
 }
 
-.bb-trail.active {
-  animation:bbTrail .85s ease-out forwards;
+@keyframes bbScytheAttack {
+  0% {opacity:0;transform:translate(-50%,-50%) rotate(-100deg) scale(.25)}
+  18% {opacity:1;transform:translate(-50%,-50%) rotate(-65deg) scale(.8)}
+  48% {opacity:1;transform:translate(-50%,-50%) rotate(35deg) scale(1.25)}
+  70% {opacity:1;transform:translate(-50%,-50%) rotate(100deg) scale(1.35)}
+  100% {opacity:0;transform:translate(-50%,-50%) rotate(145deg) scale(1.5)}
 }
 
-@keyframes bbTrail {
-  0% {opacity:0;transform:rotate(-65deg) scale(.5)}
-  35% {opacity:1;transform:rotate(15deg) scale(1.1)}
-  65% {opacity:.95;transform:rotate(75deg) scale(1.3)}
-  100% {opacity:0;transform:rotate(110deg) scale(1.6)}
+/* GIGANTISCHES SCHWERT */
+
+.bb-sword {
+  width:min(65vw,360px);
+  height:min(75vh,460px);
+  filter:drop-shadow(0 0 15px #39ff14)
+         drop-shadow(0 0 35px #39ff14);
+  transform-origin:50% 85%;
+  animation:bbSwordAttack .8s cubic-bezier(.2,.8,.2,1) forwards;
 }
 
-/* EINSCHLAG */
+@keyframes bbSwordAttack {
+  0% {opacity:0;transform:translate(-50%,-50%) rotate(-75deg) scale(.3)}
+  25% {opacity:1;transform:translate(-50%,-50%) rotate(-35deg) scale(1)}
+  55% {opacity:1;transform:translate(-50%,-50%) rotate(45deg) scale(1.4)}
+  100% {opacity:0;transform:translate(-50%,-50%) rotate(80deg) scale(1.7)}
+}
 
-.bb-impact {
-  position:absolute;
-  width:150px;
-  height:150px;
-  border:5px solid #39ff14;
+/* ENERGIEBALL */
+
+.bb-energyball {
+  width:min(55vw,300px);
+  height:min(55vw,300px);
+  filter:drop-shadow(0 0 30px #a855f7)
+         drop-shadow(0 0 65px #39ff14);
+  animation:bbEnergyBall 2.2s ease-out forwards;
+}
+
+@keyframes bbEnergyBall {
+  0% {opacity:0;transform:translate(-50%,-50%) scale(.05)}
+  25% {opacity:1;transform:translate(-50%,-50%) scale(.65)}
+  55% {opacity:1;transform:translate(-50%,-50%) scale(1.2)}
+  72% {opacity:1;transform:translate(-50%,-50%) scale(1.65)}
+  100% {opacity:0;transform:translate(-50%,-50%) scale(3.2)}
+}
+
+/* LICHTBOGEN */
+
+.bb-slash {
+  width:min(95vw,700px);
+  height:min(80vh,520px);
+  animation:bbSlash .75s ease-out forwards;
+}
+
+@keyframes bbSlash {
+  0% {opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-35deg)}
+  35% {opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(0)}
+  100% {opacity:0;transform:translate(-50%,-50%) scale(1.7) rotate(18deg)}
+}
+
+/* EXPLOSION */
+
+.bb-explosion {
+  width:50px;
+  height:50px;
   border-radius:50%;
-  box-shadow:0 0 20px #39ff14,
-             0 0 60px #39ff14,
-             inset 0 0 30px #39ff14;
-  animation:bbImpact .65s ease-out forwards;
+  background:#fff;
+  box-shadow:0 0 35px 20px #39ff14,
+             0 0 90px 50px #8bff6b,
+             0 0 150px 75px #a855f7;
+  animation:bbExplosion .85s ease-out forwards;
 }
 
-@keyframes bbImpact {
+@keyframes bbExplosion {
   0% {opacity:1;transform:translate(-50%,-50%) scale(.1)}
-  100% {opacity:0;transform:translate(-50%,-50%) scale(2.4)}
+  100% {opacity:0;transform:translate(-50%,-50%) scale(5)}
 }
 
-/* EFFEKTE */
+/* SCHOCKWELLE */
 
-.bb-fire {
-  width:130px;
-  height:130px;
+.bb-shockwave {
+  width:100px;
+  height:100px;
+  border:7px solid #39ff14;
   border-radius:50%;
-  background:radial-gradient(circle,#fff 0%,#ff4dce 15%,#8b00ff 50%,transparent 75%);
-  box-shadow:0 0 50px #a855f7;
-  animation:bbFire 2s forwards;
+  box-shadow:0 0 30px #39ff14,inset 0 0 20px #39ff14;
+  animation:bbShockwave .9s ease-out forwards;
 }
 
-@keyframes bbFire {
-  0% {opacity:0;transform:scale(.2)}
-  30% {opacity:1;transform:scale(1.5)}
-  100% {opacity:0;transform:scale(2.4)}
+@keyframes bbShockwave {
+  to {opacity:0;transform:translate(-50%,-50%) scale(7)}
 }
 
-.bb-magic {
-  width:180px;
-  height:180px;
+/* BLITZ */
+
+.bb-bolt {
+  width:min(75vw,420px);
+  height:min(85vh,600px);
+  animation:bbBolt .65s steps(2) forwards;
+  filter:drop-shadow(0 0 15px #39ff14)
+         drop-shadow(0 0 35px #a855f7);
+}
+
+@keyframes bbBolt {
+  0%,100% {opacity:0;transform:translate(-50%,-50%) scale(.8)}
+  15%,65% {opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+}
+
+/* GLÜHENDE PARTIKEL */
+
+.bb-flash {
+  position:absolute;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#baffae;
+  box-shadow:0 0 15px #39ff14,0 0 35px #39ff14;
+  animation:bbSpark .9s ease-out forwards;
+}
+
+@keyframes bbSpark {
+  to {opacity:0;transform:translate(var(--dx),var(--dy)) scale(.1)}
+}
+
+.bb-ring {
+  position:absolute;
+  width:100px;
+  height:100px;
   border:3px solid #c084fc;
   border-radius:50%;
-  box-shadow:0 0 25px #a855f7,inset 0 0 25px #9333ea;
-  animation:bbMagic 2.4s forwards;
+  box-shadow:0 0 30px #a855f7;
+  animation:bbRing 1.2s ease-out forwards;
 }
-
-.bb-magic:before {
-  content:"₿";
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  color:#e9d5ff;
-  font-size:55px;
-}
-
-@keyframes bbMagic {
-  to {opacity:0;transform:translate(-50%,-50%) rotate(360deg) scale(2)}
-}
-
-.bb-lightning {
-  width:6px;
-  height:180px;
-  background:#39ff14;
-  box-shadow:0 0 15px #39ff14,0 0 40px #39ff14;
-  transform:rotate(25deg);
-  animation:bbLightning .6s steps(2) forwards;
-}
-
-@keyframes bbLightning {
-  0%,100% {opacity:0}
-  20%,50% {opacity:1}
-}
-
-.bb-supernova {
-  width:35px;
-  height:35px;
-  border-radius:50%;
-  background:white;
-  box-shadow:0 0 30px 20px #c084fc,
-             0 0 70px 45px #9333ea;
-  animation:bbNova 1.5s forwards;
-}
-
-@keyframes bbNova {
+@keyframes bbRing {
   to {opacity:0;transform:translate(-50%,-50%) scale(5)}
 }
 
-.bb-coin {
-  color:#c084fc;
-  font:bold 28px Arial;
-  text-shadow:0 0 15px #a855f7;
-  animation:bbCoin 2.3s linear forwards;
-}
-
-@keyframes bbCoin {
-  to {opacity:0;transform:translateY(250px) rotate(720deg)}
-}
-
-.bb-glitch {
-  color:#fff;
-  font:bold 60px Arial;
-  text-shadow:5px 0 #39ff14,-5px 0 #ff00de;
-  animation:bbGlitch .8s steps(2) forwards;
-}
-
-@keyframes bbGlitch {
-  20% {transform:translate(-60%,-50%) skew(20deg)}
-  50% {transform:translate(-40%,-50%) skew(-20deg)}
-  100% {opacity:0;transform:scale(1.8)}
-}
-
-.bb-rare {
-  color:#fff;
-  font:bold 75px Arial;
-  text-shadow:0 0 25px white,0 0 55px #a855f7;
-  animation:bbRare 2s forwards;
-}
-
-@keyframes bbRare {
-  0% {opacity:0;transform:scale(.1)}
-  35% {opacity:1;transform:scale(1.7)}
-  100% {opacity:0;transform:scale(2.5) rotate(90deg)}
-}
-
 @media(prefers-reduced-motion:reduce) {
-  #bb-ghost {animation:none!important}
-  .bb-effect {animation-duration:.01ms!important}
+  #bb-ghost {transition:none}
 }
 </style>
 
 <canvas id="bb-particles"></canvas>
-<div id="bb-effects"></div>
+<div id="bb-action-layer"></div>
 
 <div id="bb-ghost" class="form-phantom">
   <div id="bb-message"></div>
-  <div class="bb-weapon" id="bb-weapon"></div>
-  <div class="bb-trail" id="bb-trail"></div>
-
   <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="bbGhostGradient" x1="0" y1="0" x2="1" y2="1">
@@ -3837,27 +3751,13 @@ animation:pulse 3s infinite;
       </filter>
     </defs>
 
-    <g class="ghost-aura">
-      <circle cx="50" cy="65" r="48" fill="none" stroke="#39ff14" stroke-width="2"/>
-    </g>
-
-    <!-- BITCOIN KRONE -->
     <g class="ghost-crown" filter="url(#bbGhostGlow)">
       <path d="M20 31 L15 8 L34 20 L50 2 L66 20 L85 8 L80 31 Z"/>
       <text x="50" y="24" text-anchor="middle" fill="white" font-size="15" font-weight="bold">₿</text>
     </g>
 
-    <!-- GEISTERKÖRPER -->
     <path class="ghost-body" filter="url(#bbGhostGlow)"
-      d="M50 25
-      C25 25 14 43 14 66
-      L14 99
-      Q22 88 30 99
-      Q39 88 48 99
-      Q58 88 68 99
-      Q77 88 86 99
-      L86 66
-      C86 43 75 25 50 25Z"/>
+      d="M50 25 C25 25 14 43 14 66 L14 99 Q22 88 30 99 Q39 88 48 99 Q58 88 68 99 Q77 88 86 99 L86 66 C86 43 75 25 50 25Z"/>
 
     <ellipse class="ghost-eyes" cx="37" cy="61" rx="5.5" ry="8"/>
     <ellipse class="ghost-eyes" cx="63" cy="61" rx="5.5" ry="8"/>
@@ -3869,535 +3769,347 @@ animation:pulse 3s infinite;
 (() => {
   const ghost=document.getElementById("bb-ghost");
   const message=document.getElementById("bb-message");
+  const layer=document.getElementById("bb-action-layer");
   const canvas=document.getElementById("bb-particles");
-  const effects=document.getElementById("bb-effects");
-  const weapon=document.getElementById("bb-weapon");
-  const trail=document.getElementById("bb-trail");
-
-  if(!ghost || !canvas || !effects || !weapon || !trail) return;
+  if(!ghost||!message||!layer||!canvas)return;
 
   const ctx=canvas.getContext("2d");
   if(!ctx)return;
 
-  const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  let width=innerWidth;
-  let height=innerHeight;
-  let pageHeight=0;
-
-  let x=120;
-  let y=250;
-  let vx=.55;
-  let vy=.48;
+  const forms=["phantom","reaper","inferno","cosmic","cyber","king"];
+  const particles=[];
+  let W=innerWidth,H=innerHeight;
+  let x=W*.5,y=H*.55;
+  let tx=x,ty=y;
   let angle=0;
-
-  let danceUntil=0;
-  let invisibleUntil=0;
+  let lastAttack=0;
+  let attackCount=0;
   let messageTimer;
   let transformBusy=false;
+  let nextAttackTimer;
+  let nextMove=0;
+  let lastTime=0;
+  let reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const particles=[];
-  const forms=["phantom","reaper","inferno","cosmic","cyber","king"];
-
-  function getPageHeight() {
-    return Math.max(
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight,
-      document.body.offsetHeight,
-      innerHeight
-    );
+  function resize(){
+    W=innerWidth;H=innerHeight;
+    const d=Math.min(devicePixelRatio||1,2);
+    canvas.width=W*d;canvas.height=H*d;
+    canvas.style.width=W+"px";
+    canvas.style.height=H+"px";
+    ctx.setTransform(d,0,0,d,0,0);
+    x=Math.min(W-65,Math.max(65,x));
+    y=Math.min(H-85,Math.max(85,y));
   }
-
-  function resize() {
-    width=innerWidth;
-    height=innerHeight;
-    pageHeight=getPageHeight();
-
-    const ratio=Math.min(devicePixelRatio||1,2);
-
-    canvas.width=width*ratio;
-    canvas.height=height*ratio;
-    canvas.style.width=width+"px";
-    canvas.style.height=height+"px";
-
-    ctx.setTransform(ratio,0,0,ratio,0,0);
-  }
-
   addEventListener("resize",resize);
 
-  const observer=new ResizeObserver(()=>{
-    pageHeight=getPageHeight();
-  });
-
-  observer.observe(document.body);
-  observer.observe(document.documentElement);
-
-  function showMessage(text,duration=2600) {
-    message.textContent=text;
+  function say(t,d=2200){
+    message.textContent=t;
     message.classList.add("show");
     clearTimeout(messageTimer);
-
-    messageTimer=setTimeout(()=>{
-      message.classList.remove("show");
-    },duration);
+    messageTimer=setTimeout(()=>message.classList.remove("show"),d);
   }
 
-  function addParticles(px,py,amount=25,color="#c084fc") {
-    for(let i=0;i<amount;i++) {
+  function burst(px,py,n=45,color="#39ff14"){
+    for(let i=0;i<n;i++){
       const a=Math.random()*Math.PI*2;
-      const speed=1+Math.random()*4;
-
+      const speed=2+Math.random()*9;
       particles.push({
-        x:px,
-        y:py,
+        x:px,y:py,
         vx:Math.cos(a)*speed,
         vy:Math.sin(a)*speed,
-        life:35+Math.random()*35,
-        maxLife:70,
+        life:25+Math.random()*35,
+        max:60,
         size:1+Math.random()*4,
         color
       });
     }
   }
 
-  function drawParticles() {
-    ctx.clearRect(0,0,width,height);
-
-    const scrollY=window.scrollY;
-
-    for(let i=particles.length-1;i>=0;i--) {
+  function drawParticles(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=particles.length-1;i>=0;i--){
       const p=particles[i];
-
-      p.x+=p.vx;
-      p.y+=p.vy;
-      p.vy+=.015;
-      p.life--;
-
-      if(p.life<=0) {
-        particles.splice(i,1);
-        continue;
-      }
-
-      ctx.beginPath();
-      ctx.arc(p.x,p.y-scrollY,p.size,0,Math.PI*2);
-      ctx.globalAlpha=p.life/p.maxLife;
+      p.x+=p.vx;p.y+=p.vy;
+      p.vx*=.985;p.vy*=.985;p.life--;
+      if(p.life<=0){particles.splice(i,1);continue}
+      ctx.globalAlpha=p.life/p.max;
       ctx.fillStyle=p.color;
-      ctx.shadowBlur=14;
+      ctx.shadowBlur=15;
       ctx.shadowColor=p.color;
-      ctx.fill();
+      ctx.fillRect(p.x,p.y,p.size,p.size);
     }
-
     ctx.globalAlpha=1;
     ctx.shadowBlur=0;
   }
 
-  function spawnEffect(className,content="",ox=0,oy=0) {
+  function effect(className,html="",px=W*.5,py=H*.5,duration=2500){
     const el=document.createElement("div");
-
-    el.className="bb-effect "+className;
-    el.textContent=content;
-    el.style.left=(x+ox)+"px";
-    el.style.top=(y+oy)+"px";
-
-    effects.appendChild(el);
-
-    setTimeout(()=>el.remove(),3000);
+    el.className="bb-action "+className;
+    el.style.left=px+"px";
+    el.style.top=py+"px";
+    el.innerHTML=html;
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(),duration);
     return el;
   }
 
-  function impact() {
-    const el=spawnEffect("bb-impact","");
-    el.style.left=(x+75)+"px";
-    el.style.top=(y+45)+"px";
-
-    addParticles(x+65,y+45,85,"#39ff14");
-    addParticles(x+65,y+45,35,"#ffffff");
+  function explosion(px,py,size=1){
+    const e=effect("bb-explosion","",px,py,1000);
+    e.style.transform=`translate(-50%,-50%) scale(${size})`;
+    effect("bb-shockwave","",px,py,1100);
+    burst(px,py,110,"#39ff14");
+    burst(px,py,55,"#ffffff");
+    burst(px,py,50,"#c084fc");
   }
 
-  /* PIXEL-SENSE */
+  function sparks(px,py,count=35){
+    for(let i=0;i<count;i++){
+      const el=document.createElement("div");
+      el.className="bb-flash";
+      el.style.left=px+"px";
+      el.style.top=py+"px";
+      el.style.setProperty("--dx",(Math.random()-.5)*600+"px");
+      el.style.setProperty("--dy",(Math.random()-.5)*500+"px");
+      layer.appendChild(el);
+      setTimeout(()=>el.remove(),1000);
+    }
+  }
 
   const scytheSVG=`
-  <svg viewBox="0 0 120 155" xmlns="http://www.w3.org/2000/svg">
-    <g stroke="#39ff14" stroke-width="2" stroke-linejoin="miter">
-      <path fill="#123d1a"
-        d="M77 12 L90 4 L105 8 L113 19 L108 31 L98 27 L91 17 L81 19 Z"/>
-      <path fill="#39ff14"
-        d="M77 12 L90 4 L105 8 L113 19 L108 31 L98 27 L91 17 L81 19 Z"/>
-      <path fill="#d7ffcf"
-        d="M76 17 L90 10 L102 13 L109 20 L101 20 L93 16 L82 24 Z"/>
-      <path fill="#39ff14"
-        d="M77 20 L70 32 L65 48 L60 65 L54 84 L48 105 L43 128 L49 132 L56 109 L62 89 L68 69 L74 49 L82 29 Z"/>
-      <path fill="#17451f" d="M43 128 L48 132 L42 145 L36 141 Z"/>
-      <path fill="#b9ff9c"
-        d="M76 20 L70 32 L65 48 L60 65 L68 69 L74 49 L82 29 Z"/>
-      <path fill="#39ff14" d="M33 137 L42 132 L48 137 L42 145 L33 145 Z"/>
+  <svg viewBox="0 0 240 400" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#39ff14" stroke-width="5" stroke-linejoin="miter">
+      <path fill="#123d1a" d="M140 25 L165 8 L195 12 L220 32 L226 58 L209 73 L188 48 L163 42 L144 55 L128 48 Z"/>
+      <path fill="#39ff14" d="M140 25 L165 8 L195 12 L220 32 L226 58 L209 73 L188 48 L163 42 L144 55 L128 48 Z"/>
+      <path fill="#eaffdf" d="M147 27 L169 17 L195 22 L211 39 L190 35 L170 31 L148 47 Z"/>
+      <path fill="#39ff14" d="M145 48 L130 86 L116 127 L101 173 L87 218 L73 264 L58 314 L72 321 L91 272 L107 225 L123 181 L138 136 L153 92 L164 58 Z"/>
+      <path fill="#baffae" d="M145 48 L130 86 L116 127 L123 181 L138 136 L153 92 L164 58 Z"/>
+      <path fill="#17451f" d="M58 314 L72 321 L53 367 L39 357 Z"/>
+      <path fill="#39ff14" d="M39 357 L53 367 L42 384 L26 376 Z"/>
     </g>
   </svg>`;
-
-  /* PIXEL-SCHWERT */
 
   const swordSVG=`
-  <svg viewBox="0 0 120 155" xmlns="http://www.w3.org/2000/svg">
-    <g stroke="#39ff14" stroke-width="2">
-      <path fill="#baffae"
-        d="M55 7 L72 20 L75 75 L63 103 L52 75 Z"/>
-      <path fill="#39ff14"
-        d="M55 7 L72 20 L75 75 L63 103 L52 75 Z"/>
-      <path fill="#eaffdf"
-        d="M59 18 L67 28 L68 71 L63 85 L58 70 Z"/>
-      <path fill="#17451f" d="M38 92 L86 92 L86 103 L38 103 Z"/>
-      <path fill="#39ff14" d="M56 103 L69 103 L68 132 L56 132 Z"/>
-      <path fill="#baffae" d="M53 132 L72 132 L72 142 L53 142 Z"/>
+  <svg viewBox="0 0 240 400" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#39ff14" stroke-width="5" stroke-linejoin="miter">
+      <path fill="#39ff14" d="M120 12 L166 75 L153 218 L120 280 L87 218 L74 75 Z"/>
+      <path fill="#eaffdf" d="M120 25 L145 83 L138 193 L120 239 L102 193 L95 83 Z"/>
+      <path fill="#123d1a" d="M42 231 L198 231 L198 257 L42 257 Z"/>
+      <path fill="#39ff14" d="M105 257 L135 257 L135 340 L105 340 Z"/>
+      <path fill="#baffae" d="M88 340 L152 340 L152 363 L88 363 Z"/>
+      <path fill="#17451f" d="M105 363 L135 363 L135 380 L105 380 Z"/>
     </g>
   </svg>`;
 
-  /* NEON-LEUCHTBOGEN */
-
-  const trailSVG=`
-  <svg viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg">
+  const energySVG=`
+  <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="bbTrailGradient">
-        <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="40%" stop-color="#baffae"/>
-        <stop offset="100%" stop-color="#39ff14"/>
-      </linearGradient>
-      <filter id="bbTrailGlow">
-        <feGaussianBlur stdDeviation="5"/>
-      </filter>
+      <radialGradient id="bbEnergy">
+        <stop offset="0%" stop-color="#fff"/>
+        <stop offset="25%" stop-color="#caffbd"/>
+        <stop offset="50%" stop-color="#39ff14"/>
+        <stop offset="75%" stop-color="#a855f7"/>
+        <stop offset="100%" stop-color="#4812a0" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="bbEnergyGlow"><feGaussianBlur stdDeviation="7"/></filter>
     </defs>
-    <path d="M35 165 Q5 65 105 22 Q180 0 190 90"
-      fill="none" stroke="#39ff14" stroke-width="22"
-      opacity=".45" filter="url(#bbTrailGlow)"/>
-    <path d="M35 165 Q5 65 105 22 Q180 0 190 90"
-      fill="none" stroke="url(#bbTrailGradient)"
-      stroke-width="5" stroke-linecap="square"/>
-    <path d="M35 165 Q5 65 105 22 Q180 0 190 90"
-      fill="none" stroke="white" stroke-width="2"
-      stroke-dasharray="7 9"/>
+    <circle cx="150" cy="150" r="115" fill="url(#bbEnergy)" filter="url(#bbEnergyGlow)"/>
+    <circle cx="150" cy="150" r="80" fill="url(#bbEnergy)"/>
+    <circle cx="150" cy="150" r="60" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M150 40 L180 115 L250 150 L180 185 L150 260 L120 185 L50 150 L120 115 Z" fill="none" stroke="#39ff14" stroke-width="5"/>
+    <path d="M150 70 L168 132 L230 150 L168 168 L150 230 L132 168 L70 150 L132 132 Z" fill="none" stroke="#fff" stroke-width="3"/>
   </svg>`;
 
-  function swingWeapon(type="scythe") {
-    if(transformBusy)return;
+  const slashSVG=`
+  <svg viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bbSlashGrad">
+        <stop offset="0%" stop-color="#fff"/>
+        <stop offset="35%" stop-color="#baffae"/>
+        <stop offset="100%" stop-color="#39ff14"/>
+      </linearGradient>
+      <filter id="bbSlashGlow"><feGaussianBlur stdDeviation="12"/></filter>
+    </defs>
+    <path d="M80 420 Q220 40 620 60" fill="none" stroke="#39ff14" stroke-width="65" opacity=".55" filter="url(#bbSlashGlow)"/>
+    <path d="M80 420 Q220 40 620 60" fill="none" stroke="url(#bbSlashGrad)" stroke-width="15"/>
+    <path d="M80 420 Q220 40 620 60" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="15 18"/>
+  </svg>`;
 
-    weapon.innerHTML=type==="scythe"?scytheSVG:swordSVG;
-    trail.innerHTML=trailSVG;
+  const boltSVG=`
+  <svg viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg">
+    <path d="M175 5 L65 300 L145 275 L85 590 L255 220 L170 245 L235 5 Z" fill="#39ff14" stroke="#fff" stroke-width="8"/>
+    <path d="M175 5 L65 300 L145 275 L85 590" fill="none" stroke="#fff" stroke-width="5"/>
+  </svg>`;
 
-    weapon.classList.remove("swing");
-    trail.classList.remove("active");
-
-    void weapon.offsetWidth;
-
-    weapon.classList.add("swing");
-    trail.classList.add("active");
-
-    showMessage(
-      type==="scythe"
-        ?"NEON REAPER — SCYTHE STRIKE!"
-        :"PHANTOM BLADE — ACTIVATED!"
-    );
-
-    setTimeout(impact,650);
-
-    setTimeout(()=>{
-      weapon.classList.remove("swing");
-      trail.classList.remove("active");
-    },1300);
+  function attackScythe(){
+    say("☠ REAPER — NEON SCYTHE!");
+    ghost.classList.add("form-reaper");
+    const px=x,py=y;
+    effect("bb-scythe",scytheSVG,px,py,1100);
+    effect("bb-slash",slashSVG,W*.58,H*.48,1000);
+    setTimeout(()=>explosion(W*.65,H*.52,1.3),480);
+    sparks(W*.65,H*.52,65);
   }
 
-  /* VERWANDLUNG */
+  function attackSword(){
+    say("PHANTOM BLADE — OVERDRIVE!");
+    ghost.classList.add("form-cyber");
+    effect("bb-sword",swordSVG,x+100,y-20,950);
+    effect("bb-slash",slashSVG,W*.52,H*.55,1000);
+    setTimeout(()=>explosion(W*.55,H*.55,1.2),400);
+    sparks(W*.55,H*.55,55);
+  }
 
-  function transformTo(form) {
+  function attackEnergy(){
+    say("PURPLE ENERGY — CHARGING!",2600);
+    ghost.classList.add("form-cosmic");
+    const px=x,py=y;
+    effect("bb-energyball",energySVG,px,py,2400);
+    burst(px,py,80,"#a855f7");
+    burst(px,py,50,"#39ff14");
+    setTimeout(()=>{
+      explosion(px,py,1.7);
+      effect("bb-ring","",px,py,1500);
+      say("ENERGY DETONATION!");
+    },1450);
+  }
+
+  function attackLightning(){
+    say("NEON STORM!");
+    const px=W*(.2+Math.random()*.6);
+    effect("bb-bolt",boltSVG,px,H*.48,800);
+    setTimeout(()=>explosion(px,H*.62,1.1),250);
+    sparks(px,H*.5,45);
+  }
+
+  function attackNova(){
+    say("PHANTOM SUPERNOVA!");
+    effect("bb-energyball",energySVG,W*.5,H*.5,2300);
+    setTimeout(()=>{
+      explosion(W*.5,H*.5,2.4);
+      for(let i=0;i<4;i++){
+        setTimeout(()=>{
+          effect("bb-ring","",W*.5,H*.5,1400);
+        },i*130);
+      }
+    },1200);
+  }
+
+  function attackCombo(){
+    say("ULTIMATE PHANTOM COMBO!");
+    attackScythe();
+    setTimeout(attackSword,1050);
+    setTimeout(attackEnergy,2200);
+  }
+
+  function transform(form){
     if(transformBusy)return;
-
     transformBusy=true;
-
+    burst(x,y,55,"#c084fc");
     ghost.classList.add("transforming");
-
-    addParticles(x,y,65,"#c084fc");
-    addParticles(x,y,30,"#39ff14");
-
-    showMessage("SHAPESHIFT INITIATED...");
-
     setTimeout(()=>{
       forms.forEach(f=>ghost.classList.remove("form-"+f));
-
       ghost.classList.add("form-"+form);
-
+      burst(x,y,70,form==="reaper"?"#39ff14":"#c084fc");
+      ghost.classList.remove("transforming");
+      transformBusy=false;
       const names={
         phantom:"PHANTOM FORM",
-        reaper:"REAPER FORM — NEON SCYTHE",
+        reaper:"REAPER FORM",
         inferno:"INFERNO FORM",
         cosmic:"COSMIC FORM",
         cyber:"CYBER FORM",
-        king:"PHANTOM KING — AWAKENED"
+        king:"PHANTOM KING AWAKENED!"
       };
+      say(names[form]);
+    },450);
+  }
 
-      showMessage(names[form],3200);
+  function attackRandom(){
+    const r=Math.random();
+    if(r<.28)attackScythe();
+    else if(r<.53)attackSword();
+    else if(r<.77)attackEnergy();
+    else if(r<.91)attackLightning();
+    else attackNova();
+  }
 
-      addParticles(
-        x,y,90,
-        form==="reaper"?"#39ff14":"#c084fc"
-      );
-
-      if(form==="reaper") {
-        setTimeout(()=>swingWeapon("scythe"),700);
+  function scheduleAttack(){
+    clearTimeout(nextAttackTimer);
+    const delay=6000+Math.random()*4000;
+    nextAttackTimer=setTimeout(()=>{
+      if(document.hidden){
+        scheduleAttack();
+        return;
       }
-
-      if(form==="cyber") {
-        setTimeout(()=>swingWeapon("sword"),700);
-      }
-
-      if(form==="king") {
-        setTimeout(()=>addParticles(x,y,110,"#ffffff"),400);
-      }
-
-      setTimeout(()=>{
-        ghost.classList.remove("transforming");
-        transformBusy=false;
-      },900);
-
-    },430);
+      if(Math.random()<.14)attackCombo();
+      else attackRandom();
+      scheduleAttack();
+    },delay);
   }
-
-  function randomTransform() {
-    const next=forms[Math.floor(Math.random()*forms.length)];
-    transformTo(next);
-  }
-
-  /* TELEPORT */
-
-  function teleport() {
-    addParticles(x,y,50);
-
-    x=50+Math.random()*Math.max(20,width-100);
-    y=100+Math.random()*Math.max(20,pageHeight-200);
-
-    addParticles(x,y,60);
-    showMessage("PHANTOM TELEPORTATION!");
-  }
-
-  /* RARES EVENT */
-
-  function rareEvent() {
-    showMessage("ULTRA RARE — BITCOIN KING!",4500);
-    spawnEffect("bb-rare","♛");
-    transformTo("king");
-
-    for(let i=0;i<5;i++) {
-      setTimeout(()=>addParticles(x,y,100,"#ffffff"),i*250);
-    }
-  }
-
-  /* DIE ZEHN SPEZIALEFFEKTE */
-
-  function scythe() {
-    transformTo("reaper");
-  }
-
-  function fire() {
-    transformTo("inferno");
-    spawnEffect("bb-fire","");
-    addParticles(x,y,65,"#ff4dce");
-  }
-
-  function giant() {
-    ghost.style.width="145px";
-    ghost.style.height="170px";
-    showMessage("PHANTOM GIANT!");
-
-    setTimeout(()=>{
-      ghost.style.width="";
-      ghost.style.height="";
-    },2500);
-  }
-
-  function magic() {
-    spawnEffect("bb-magic","");
-    addParticles(x,y,90);
-    showMessage("DARK BITCOIN MAGIC!");
-  }
-
-  function lightning() {
-    spawnEffect("bb-lightning","");
-    addParticles(x,y,70,"#39ff14");
-    showMessage("NEON LIGHTNING STRIKE!");
-  }
-
-  function glitch() {
-    transformTo("cyber");
-    spawnEffect("bb-glitch","GHOST.EXE");
-    showMessage("SYSTEM GLITCH!");
-  }
-
-  function spin() {
-    danceUntil=performance.now()+2200;
-    showMessage("DIMENSIONAL SPIN!");
-  }
-
-  function clones() {
-    showMessage("PHANTOM ARMY SUMMONED!");
-
-    for(let i=0;i<5;i++) {
-      const el=spawnEffect("","");
-      el.style.width="50px";
-      el.style.height="60px";
-      el.style.borderRadius="50%";
-      el.style.border="2px solid #c084fc";
-      el.style.boxShadow="0 0 20px #a855f7";
-      el.style.left=(x+(Math.random()-.5)*190)+"px";
-      el.style.top=(y+(Math.random()-.5)*150)+"px";
-
-      el.animate([
-        {opacity:0,transform:"scale(.2)"},
-        {opacity:1,transform:"scale(1)"},
-        {opacity:0,transform:"scale(.2)"}
-      ],{duration:1800});
-
-      setTimeout(()=>el.remove(),1900);
-    }
-  }
-
-  function coinRain() {
-    showMessage("BITCOIN RAIN!");
-
-    for(let i=0;i<20;i++) {
-      const el=document.createElement("div");
-
-      el.className="bb-effect bb-coin";
-      el.textContent="₿";
-      el.style.left=(x+(Math.random()-.5)*350)+"px";
-      el.style.top=(y-100-Math.random()*150)+"px";
-
-      effects.appendChild(el);
-      setTimeout(()=>el.remove(),2500);
-    }
-  }
-
-  function supernova() {
-    spawnEffect("bb-supernova","");
-    showMessage("PURPLE SUPERNOVA!",3500);
-
-    for(let i=0;i<5;i++) {
-      setTimeout(()=>addParticles(x,y,60),i*150);
-    }
-  }
-
-  const specialEffects=[
-    scythe,fire,giant,magic,lightning,
-    glitch,spin,clones,coinRain,supernova
-  ];
-
-  /* KLICK AUF DEN GEIST */
 
   ghost.addEventListener("click",()=>{
     if(transformBusy)return;
-
-    const roll=Math.random();
-
-    if(roll<.01) {
-      rareEvent();
-      return;
+    const r=Math.random();
+    if(r<.01){
+      transform("king");
+      setTimeout(attackNova,700);
+    }else if(r<.22){
+      attackCombo();
+    }else{
+      attackRandom();
     }
-
-    if(roll<.12) {
-      teleport();
-      return;
-    }
-
-    if(roll<.18) {
-      danceUntil=performance.now()+2200;
-      showMessage("BITCOIN DANCE!");
-      return;
-    }
-
-    specialEffects[
-      Math.floor(Math.random()*specialEffects.length)
-    ]();
   });
 
-  /* ÜBERRASCHUNGEN */
-
-  function surprise() {
-    const roll=Math.random();
-
-    if(roll<.18) {
-      invisibleUntil=performance.now()+2200;
-      showMessage("WHERE DID I GO?");
-    } else if(roll<.38) {
-      showMessage("₿",1800);
-      addParticles(x,y,35);
-    } else if(roll<.55) {
-      swingWeapon(Math.random()<.5?"scythe":"sword");
-    } else if(roll<.72) {
-      randomTransform();
-    }
+  function moveTarget(){
+    tx=75+Math.random()*Math.max(20,W-150);
+    ty=100+Math.random()*Math.max(20,H-200);
+    nextMove=performance.now()+3500+Math.random()*3000;
   }
 
-  setInterval(surprise,18000);
+  function animate(now){
+    const dt=Math.min(40,now-(lastTime||now));
+    lastTime=now;
 
-  /* AUTOMATISCHER FORMWECHSEL */
-
-  setInterval(()=>{
-    if(!transformBusy && Math.random()<.8) {
-      randomTransform();
-    }
-  },30000);
-
-  /* HAUPTANIMATION */
-
-  function animate(now) {
-    pageHeight=getPageHeight();
-
-    const half=ghost.offsetWidth/2;
-
-    if(!reducedMotion) {
-      x+=vx;
-      y+=vy;
+    if(!reduced){
+      if(now>nextMove)moveTarget();
+      const dx=tx-x,dy=ty-y;
+      x+=dx*.0018*dt;
+      y+=dy*.0018*dt;
+      angle+=dt*.0015;
     }
 
-    if(x>=width-half || x<=half) {
-      vx*=-1;
-      x=Math.max(half,Math.min(width-half,x));
-      addParticles(x,y,20);
-    }
+    x=Math.max(55,Math.min(W-55,x));
+    y=Math.max(75,Math.min(H-75,y));
 
-    if(y>=pageHeight-100 || y<=100) {
-      vy*=-1;
-      y=Math.max(100,Math.min(pageHeight-100,y));
-      addParticles(x,y,20);
-    }
-
-    angle+=.012;
-
-    let rotation=Math.sin(angle)*6;
-    let scale=1+Math.sin(angle*2)*.035;
-
-    if(now<danceUntil) {
-      rotation+=Math.sin(now*.025)*28;
-      scale*=1+Math.abs(Math.sin(now*.025))*.15;
-    }
-
-    ghost.style.transform=
-      `translate(-50%,-50%) rotate(${rotation}deg) scale(${scale})`;
-
+    const bob=Math.sin(angle*2)*5;
+    const rot=Math.sin(angle)*5;
     ghost.style.left=x+"px";
-    ghost.style.top=y+"px";
-
-    ghost.style.opacity=now<invisibleUntil?"0":"1";
+    ghost.style.top=(y+bob)+"px";
+    ghost.style.transform=`translate(-50%,-50%) rotate(${rot}deg)`;
 
     drawParticles();
-
     requestAnimationFrame(animate);
   }
 
-  /* START */
-
   resize();
-
-  pageHeight=getPageHeight();
-  y=100+Math.random()*Math.max(20,pageHeight-200);
-
+  moveTarget();
   requestAnimationFrame(animate);
+  scheduleAttack();
+
+  /* Gelegentliche Formwechsel */
+  setInterval(()=>{
+    if(Math.random()<.65&&!transformBusy){
+      transform(forms[Math.floor(Math.random()*forms.length)]);
+    }
+  },26000);
+
+  /* Zusätzliche kleine Überraschungen */
+  setInterval(()=>{
+    if(Math.random()<.5){
+      burst(x,y,20,"#c084fc");
+    }
+  },4500);
 
 })();
 </script>
