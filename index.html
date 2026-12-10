@@ -1984,106 +1984,836 @@ lock.style.transform = `scale(${1 + Math.sin(Date.now() / 300) * 0.05})`;
 }, 100);
 </script>
 </body>
-<!-- ========================================= -->
-<!-- HC-3B Neural Interface — Final Whitepaper -->
-<!-- ========================================= -->
 
-<section id="hc3b-whitepaper" style="background:white; color:black; font-family:'Courier New', monospace; padding:60px 10%; text-align:center; line-height:1.6;">
+<div id="bb-last-reckoning">
+  <style>
+    #bb-last-reckoning {
+      --purple:#a855f7;
+      --neon:#b6ff00;
+      --red:#ff294f;
+      background:#05040b;
+      color:#fff;
+      width:100%;
+      max-width:100%;
+      margin:20px auto;
+      border:1px solid #6d28d9;
+      border-radius:16px;
+      overflow:hidden;
+      font-family:Arial,sans-serif;
+      box-shadow:0 0 35px #7e22ce35;
+      position:relative;
+      isolation:isolate;
+    }
+    #bb-last-reckoning * { box-sizing:border-box; }
+    #bb-last-reckoning .bb-header {
+      padding:17px 12px 12px;
+      text-align:center;
+      background:linear-gradient(180deg,#170b29,#080610);
+      border-bottom:1px solid #6d28d955;
+    }
+    #bb-last-reckoning .bb-title {
+      font-size:clamp(22px,5vw,36px);
+      font-weight:1000;
+      letter-spacing:2px;
+      color:#d8b4fe;
+      text-shadow:0 0 12px #a855f7,0 0 30px #7e22ce;
+    }
+    #bb-last-reckoning .bb-subtitle {
+      color:#a1a1aa;
+      font-size:10px;
+      letter-spacing:4px;
+      margin-top:5px;
+    }
+    #bb-last-reckoning .bb-hud {
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px;
+      background:#090711;
+    }
+    #bb-last-reckoning .bb-side {
+      width:50%;
+      min-width:0;
+    }
+    #bb-last-reckoning .bb-name {
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:2px;
+      margin-bottom:6px;
+    }
+    #bb-last-reckoning .bb-bar {
+      height:12px;
+      background:#29202f;
+      border:1px solid #ffffff25;
+      overflow:hidden;
+      border-radius:3px;
+    }
+    #bb-last-reckoning .bb-fill {
+      height:100%;
+      width:100%;
+      transition:width .18s;
+      background:linear-gradient(90deg,#6d28d9,#d946ef);
+      box-shadow:0 0 12px #a855f7;
+    }
+    #bb-last-reckoning .bb-enemy .bb-fill {
+      background:linear-gradient(90deg,#991b1b,#ff294f);
+      box-shadow:0 0 12px #ff294f;
+    }
+    #bb-last-reckoning .bb-hptext {
+      color:#aaa;
+      font-size:9px;
+      margin-top:4px;
+    }
+    #bb-last-reckoning .bb-stage {
+      width:100%;
+      position:relative;
+      background:#090711;
+      overflow:hidden;
+      aspect-ratio:16/9;
+      min-height:220px;
+      touch-action:pan-y;
+    }
+    #bb-last-reckoning canvas {
+      width:100%;
+      height:100%;
+      display:block;
+      image-rendering:pixelated;
+    }
+    #bb-last-reckoning .bb-overlay {
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+      background:#05030bd9;
+      z-index:5;
+    }
+    #bb-last-reckoning .bb-overlay h2 {
+      font-size:clamp(22px,5vw,38px);
+      line-height:1.1;
+      color:#d8b4fe;
+      text-shadow:0 0 18px #a855f7;
+      margin:0 0 12px;
+      letter-spacing:2px;
+    }
+    #bb-last-reckoning .bb-overlay p {
+      color:#c4b5fd;
+      font-size:12px;
+      line-height:1.6;
+      max-width:380px;
+    }
+    #bb-last-reckoning .bb-start {
+      border:1px solid #c084fc;
+      color:white;
+      background:linear-gradient(135deg,#6d28d9,#a21caf);
+      padding:13px 28px;
+      font-weight:900;
+      letter-spacing:2px;
+      border-radius:5px;
+      margin-top:14px;
+      box-shadow:0 0 22px #a855f780;
+      cursor:pointer;
+    }
+    #bb-last-reckoning .bb-controls {
+      padding:13px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:9px;
+      background:#090711;
+      border-top:1px solid #6d28d944;
+    }
+    #bb-last-reckoning .bb-move {
+      display:flex;
+      gap:7px;
+    }
+    #bb-last-reckoning .bb-control {
+      min-width:53px;
+      height:49px;
+      border:1px solid #7e22ce;
+      color:white;
+      background:linear-gradient(145deg,#21102f,#100b19);
+      border-radius:8px;
+      font-size:21px;
+      font-weight:900;
+      box-shadow:inset 0 0 12px #a855f71a,0 0 10px #7e22ce22;
+      touch-action:none;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+    #bb-last-reckoning .bb-control:active {
+      background:#6d28d9;
+      transform:scale(.94);
+    }
+    #bb-last-reckoning .bb-attack {
+      flex:1;
+      max-width:170px;
+      height:49px;
+      background:linear-gradient(135deg,#5b21b6,#a21caf);
+      border:1px solid #d8b4fe;
+      color:white;
+      font-weight:1000;
+      letter-spacing:1px;
+      font-size:12px;
+      border-radius:8px;
+      box-shadow:0 0 18px #a855f755;
+      touch-action:none;
+      user-select:none;
+    }
+    #bb-last-reckoning .bb-help {
+      text-align:center;
+      padding:9px;
+      color:#777;
+      font-size:9px;
+      letter-spacing:1px;
+      background:#06050a;
+    }
+    #bb-last-reckoning .bb-hidden { display:none !important; }
+    @media(max-width:420px) {
+      #bb-last-reckoning .bb-control { min-width:46px;height:46px; }
+      #bb-last-reckoning .bb-attack { height:46px;font-size:10px; }
+      #bb-last-reckoning .bb-controls { padding:9px;gap:6px; }
+    }
+  </style>
 
-<h1 style="font-size:2.4em; font-weight:bold; margin-bottom:20px;">
-HC-3B Neural Interface
-</h1>
-<h3 style="margin-top:-10px; color:#444;">
-A Decentralized Conscious Intelligence — Concept by Chris R. Herloch
-</h3>
+  <div class="bb-header">
+    <div class="bb-title">BLOODY: LAST RECKONING</div>
+    <div class="bb-subtitle">THE FINAL BATTLE BEGINS</div>
+  </div>
 
-<p style="max-width:800px; margin:40px auto; text-align:justify;">
-<strong>HC-3B</strong> steht für <strong>Herloch-Core – 3rd Brain</strong> — ein Projekt, das neuronale Interaktion,
-dezentrale Speicherung und kognitive Entwicklung in einer autonomen KI-Struktur vereint.
-Ziel ist ein System, das ein Leben lang lernt, sich an seinen Benutzer anpasst und vollständig unabhängig
-operiert, ohne zentrale Datenabhängigkeit.
-</p>
+  <div class="bb-hud">
+    <div class="bb-side">
+      <div class="bb-name" style="color:#c084fc">BLOODY</div>
+      <div class="bb-bar"><div class="bb-fill" id="bb-player-fill"></div></div>
+      <div class="bb-hptext" id="bb-player-hp">100 / 100 HP</div>
+    </div>
+    <div class="bb-side bb-enemy">
+      <div class="bb-name" style="color:#fb7185;text-align:right">THE DEMON</div>
+      <div class="bb-bar"><div class="bb-fill" id="bb-boss-fill"></div></div>
+      <div class="bb-hptext" id="bb-boss-hp" style="text-align:right">180 / 180 HP</div>
+    </div>
+  </div>
 
-<p style="max-width:800px; margin:20px auto; text-align:justify;">
-<em>HC-3B</em> wird derzeit von <strong>BloodyBitcoin</strong> umgesetzt — mit Unterstützung ausgewählter
-Sponsoren, konzeptioniert und geistig entwickelt von <strong>Chris R. Herloch</strong>.
-Das Projekt verfolgt eine klare Vision: dezentrale Intelligenz als evolutionäre Erweiterung des menschlichen
-Bewusstseins.
-</p>
+  <div class="bb-stage" id="bb-stage">
+    <canvas id="bb-canvas" width="960" height="540"></canvas>
+    <div class="bb-overlay" id="bb-intro">
+      <h2>LAST RECKONING</h2>
+      <p>Ein uralter Dämon steht zwischen dir und der Krone.<br>Weiche seinen Angriffen aus. Zerschmettere ihn.</p>
+      <button class="bb-start" id="bb-start">ENTER THE BATTLE</button>
+    </div>
+    <div class="bb-overlay bb-hidden" id="bb-end">
+      <h2 id="bb-end-title">VICTORY</h2>
+      <p id="bb-end-text">Die Dunkelheit ist gefallen.</p>
+      <button class="bb-start" id="bb-restart">FIGHT AGAIN</button>
+    </div>
+  </div>
 
-<hr style="margin:50px auto; border:0; border-top:1px solid #999; width:70%;">
+  <div class="bb-controls">
+    <div class="bb-move">
+      <button class="bb-control" id="bb-left">◀</button>
+      <button class="bb-control" id="bb-right">▶</button>
+    </div>
+    <button class="bb-attack" id="bb-attack">⚔ ATTACK</button>
+  </div>
+  <div class="bb-help">LINKS / RECHTS ZUM AUSWEICHEN · TIPpen = ANGRIFF · DOPPELTIPPEN = SPEZIALATTACKE</div>
 
-<!-- Erstes Bild -->
-<div style="margin:40px 0;">
-<img id="brain1" src="https://raw.githubusercontent.com/BloodyBitcoin/BloodyBitcoin-/main/39935057-D3B6-41D1-815F-61828AC60F65.png"
-alt="HC-3B Visual Brain Interface"
-style="max-width:90%; border-radius:10px; box-shadow:0 0 15px rgba(0,0,0,0.3); transition:opacity 1s ease;">
-<p style="font-size:0.9em; color:#444;">Abb. 1 — HC-3B: Interface-Annäherung (Visual)</p>
+  <script>
+  (() => {
+    const root = document.getElementById('bb-last-reckoning');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+
+    const canvas = root.querySelector('#bb-canvas');
+    const ctx = canvas.getContext('2d');
+    const W=960,H=540;
+    const playerFill=root.querySelector('#bb-player-fill');
+    const bossFill=root.querySelector('#bb-boss-fill');
+    const playerHpText=root.querySelector('#bb-player-hp');
+    const bossHpText=root.querySelector('#bb-boss-hp');
+    const intro=root.querySelector('#bb-intro');
+    const endScreen=root.querySelector('#bb-end');
+
+    let running=false,ended=false,last=0,gameTime=0;
+    let audio=null;
+    let player,boss,particles=[],slashes=[],bolts=[],stars=[];
+    let moveL=false,moveR=false;
+    let tapTimer=null,lastTap=0;
+    let shake=0,flash=0,crownTime=0;
+    let victoryLoop=false;
+
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const rand=(a,b)=>a+Math.random()*(b-a);
+
+    function sound(freq=180,duration=.12,type='sawtooth',volume=.045){
+      try{
+        audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+        if(audio.state==='suspended') audio.resume();
+        const osc=audio.createOscillator();
+        const gain=audio.createGain();
+        osc.type=type;
+        osc.frequency.setValueAtTime(freq,audio.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(35,freq*.35),audio.currentTime+duration);
+        gain.gain.setValueAtTime(volume,audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+        osc.connect(gain);gain.connect(audio.destination);
+        osc.start();osc.stop(audio.currentTime+duration);
+      }catch(e){}
+    }
+
+    function noiseSound(){
+      try{
+        audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+        const buffer=audio.createBuffer(1,audio.sampleRate*.15,audio.sampleRate);
+        const data=buffer.getChannelData(0);
+        for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*(1-i/data.length);
+        const source=audio.createBufferSource();
+        const gain=audio.createGain();
+        source.buffer=buffer;gain.gain.value=.08;
+        source.connect(gain);gain.connect(audio.destination);source.start();
+      }catch(e){}
+    }
+
+    function reset(){
+      player={x:240,y:0,hp:100,max:100,attack:0,special:0,hit:0,dodge:0,inv:0,walk:0,face:1};
+      boss={x:730,y:0,hp:180,max:180,attack:0,wind:0,hit:0,phase:0,wait:1.2,face:-1};
+      particles=[];slashes=[];bolts=[];
+      shake=0;flash=0;crownTime=0;gameTime=0;
+      ended=false;running=true;victoryLoop=false;
+      updateHud();
+      endScreen.classList.add('bb-hidden');
+      intro.classList.add('bb-hidden');
+      last=performance.now();
+      requestAnimationFrame(loop);
+    }
+
+    function updateHud(){
+      playerFill.style.width=(player.hp/player.max*100)+'%';
+      bossFill.style.width=(boss.hp/boss.max*100)+'%';
+      playerHpText.textContent=Math.ceil(player.hp)+' / 100 HP';
+      bossHpText.textContent=Math.ceil(boss.hp)+' / 180 HP';
+    }
+
+    function burst(x,y,color,count=14,power=5){
+      for(let i=0;i<count;i++){
+        const a=rand(0,Math.PI*2),s=rand(1,power);
+        particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.25,.8),max:.8,size:rand(2,6),color});
+      }
+    }
+
+    function slash(x,y,color='#c084fc',big=false){
+      slashes.push({x,y,life:big?.5:.27,max:big?.5:.27,color,big,angle:rand(-.5,.5)});
+    }
+
+    function doAttack(power=1){
+      if(!running||ended||player.attack>0||player.special>0) return;
+      if(power===2){
+        player.special=.72;
+        player.attack=.7;
+        sound(115,.3,'sawtooth',.09);
+        sound(420,.22,'triangle',.045);
+        shake=10;
+        flash=.16;
+        burst(player.x+55,365,'#b6ff00',28,8);
+        burst(player.x+55,365,'#a855f7',22,7);
+        slashes.push({x:player.x+80,y:330,life:.65,max:.65,color:'#b6ff00',big:true,angle:0});
+        if(Math.abs(boss.x-player.x)<390){
+          damageBoss(34);
+        }
+      }else{
+        player.attack=.28;
+        sound(280,.13,'sawtooth',.05);
+        slash(player.x+65,350,'#d8b4fe',false);
+        if(Math.abs(boss.x-player.x)<190) damageBoss(12);
+      }
+    }
+
+    function damageBoss(amount){
+      if(boss.hit>0) return;
+      boss.hp=Math.max(0,boss.hp-amount);
+      boss.hit=.22;
+      shake=Math.max(shake,7);
+      burst(boss.x,boss.y-90,'#ff3159',17,6);
+      sound(95,.22,'square',.07);
+      updateHud();
+      if(boss.hp<=0) win();
+    }
+
+    function damagePlayer(amount){
+      if(player.inv>0||ended) return;
+      player.hp=Math.max(0,player.hp-amount);
+      player.inv=.85;
+      player.hit=.28;
+      shake=12;flash=.2;
+      burst(player.x,365,'#ff294f',18,7);
+      sound(75,.25,'square',.08);
+      updateHud();
+      if(player.hp<=0) lose();
+    }
+
+    function win(){
+      ended=true;running=false;
+      boss.hp=0;updateHud();
+      sound(620,.3,'triangle',.08);
+      setTimeout(()=>sound(880,.5,'triangle',.07),180);
+      burst(boss.x,300,'#ff294f',60,11);
+      burst(player.x,300,'#b6ff00',50,10);
+      shake=15;flash=.35;
+      crownTime=0;
+      victoryLoop=true;
+      endScreen.classList.remove('bb-hidden');
+      root.querySelector('#bb-end-title').textContent='VICTORY';
+      root.querySelector('#bb-end-text').textContent='Der Dämon ist gefallen. Die Krone gehört dir.';
+      requestAnimationFrame(victoryFrame);
+    }
+
+    function lose(){
+      ended=true;running=false;
+      endScreen.classList.remove('bb-hidden');
+      root.querySelector('#bb-end-title').textContent='DEFEATED';
+      root.querySelector('#bb-end-text').textContent='Die Dunkelheit hat dich verschlungen. Versuche es erneut.';
+      sound(65,.65,'sawtooth',.08);
+      draw();
+    }
+
+    function victoryFrame(t){
+      if(!victoryLoop)return;
+      crownTime=Math.min(1.5,crownTime+.035);
+      updateParticles(.016);
+      draw();
+      if(crownTime<1.5) requestAnimationFrame(victoryFrame);
+      else victoryLoop=false;
+    }
+
+    function updateParticles(dt){
+      particles=particles.filter(p=>p.life>0);
+      for(const p of particles){
+        p.x+=p.vx*60*dt;p.y+=p.vy*60*dt;
+        p.vy+=.12*60*dt;p.life-=dt;
+      }
+      slashes=slashes.filter(s=>s.life>0);
+      for(const s of slashes)s.life-=dt;
+      bolts=bolts.filter(b=>b.life>0);
+      for(const b of bolts){
+        b.x+=b.vx*60*dt;b.life-=dt;
+      }
+    }
+
+    function update(dt){
+      gameTime+=dt;
+      player.attack=Math.max(0,player.attack-dt);
+      player.special=Math.max(0,player.special-dt);
+      player.hit=Math.max(0,player.hit-dt);
+      player.inv=Math.max(0,player.inv-dt);
+      player.dodge=Math.max(0,player.dodge-dt);
+      boss.hit=Math.max(0,boss.hit-dt);
+      boss.attack=Math.max(0,boss.attack-dt);
+      boss.wind=Math.max(0,boss.wind-dt);
+
+      let direction=(moveR?1:0)-(moveL?1:0);
+      if(direction!==0){
+        player.x+=direction*260*dt;
+        player.walk+=dt*12;
+        player.face=direction;
+      }
+      player.x=clamp(player.x,65,620);
+
+      boss.x=clamp(boss.x,player.x+125,850);
+      boss.y=0;
+
+      if(boss.wait>0) boss.wait-=dt;
+      else if(boss.wind<=0&&boss.attack<=0){
+        boss.wind=.72;
+        boss.wait=rand(1.15,1.9);
+      }
+
+      if(boss.wind>0&&boss.wind<.13&&boss.attack<=0){
+        boss.wind=0;
+        boss.attack=.38;
+        const distance=Math.abs(boss.x-player.x);
+        if(distance<250){
+          if(player.dodge>0){
+            burst(player.x,355,'#b6ff00',14,5);
+            sound(500,.1,'triangle',.04);
+          }else damagePlayer(17);
+        }else{
+          bolts.push({x:boss.x-50,y:350,vx:-7,life:1.5});
+        }
+        shake=6;
+        sound(100,.22,'sawtooth',.06);
+      }
+
+      for(const b of bolts){
+        if(Math.abs(b.x-player.x)<35&&b.life>0) {
+          if(player.inv<=0) damagePlayer(10);
+          b.life=0;
+        }
+      }
+
+      if(player.dodge>0) player.inv=Math.max(player.inv,.1);
+      updateParticles(dt);
+      shake=Math.max(0,shake-dt*22);
+      flash=Math.max(0,flash-dt);
+    }
+
+    function pixelRect(x,y,w,h,color){
+      ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h);
+    }
+
+    function drawBackground(){
+      const sky=ctx.createLinearGradient(0,0,0,H);
+      sky.addColorStop(0,'#090617');
+      sky.addColorStop(.55,'#1b0c2c');
+      sky.addColorStop(1,'#08060d');
+      ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+
+      ctx.fillStyle='#b8a0ff';
+      ctx.globalAlpha=.7;
+      ctx.beginPath();ctx.arc(740,115,53,0,Math.PI*2);ctx.fill();
+      ctx.globalAlpha=1;
+      ctx.fillStyle='#1a0b2b';
+      ctx.beginPath();ctx.arc(760,95,52,0,Math.PI*2);ctx.fill();
+
+      for(const s of stars){
+        ctx.globalAlpha=.4+Math.sin(gameTime*2+s.x)*.35;
+        pixelRect(s.x,s.y,s.size,s.size,'#d8b4fe');
+      }
+      ctx.globalAlpha=1;
+
+      // Ruined towers
+      ctx.fillStyle='#100b1b';
+      for(let i=0;i<8;i++){
+        let x=i*145-20;
+        ctx.fillRect(x,260,70,170);
+        ctx.fillRect(x+14,220,12,50);
+        ctx.fillRect(x+46,235,10,35);
+        ctx.fillRect(x-8,280,86,8);
+      }
+
+      // distant purple fire
+      for(let i=0;i<5;i++){
+        const x=90+i*195;
+        ctx.globalAlpha=.16+Math.sin(gameTime*3+i)*.08;
+        ctx.fillStyle='#a855f7';
+        ctx.beginPath();ctx.ellipse(x,420,18,55+Math.sin(gameTime*4+i)*12,0,0,Math.PI*2);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+
+      const ground=ctx.createLinearGradient(0,420,0,540);
+      ground.addColorStop(0,'#21112c');ground.addColorStop(1,'#07060b');
+      ctx.fillStyle=ground;ctx.fillRect(0,420,W,120);
+      ctx.strokeStyle='#7e22ce55';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(0,421);ctx.lineTo(W,421);ctx.stroke();
+
+      for(let i=0;i<16;i++){
+        const x=(i*83+gameTime*15)%W;
+        pixelRect(x,450+(i%3)*20,rand(10,25),2,'#49205d');
+      }
+    }
+
+    function drawBloody(){
+      const x=player.x,y=405;
+      const bob=Math.sin(player.walk)*3;
+      ctx.save();
+      ctx.translate(x,y+bob);
+      if(player.face<0){ctx.scale(-1,1);}
+      if(player.inv>0&&Math.floor(gameTime*18)%2===0)ctx.globalAlpha=.45;
+
+      // shadow
+      ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(0,4,50,10,0,0,Math.PI*2);ctx.fill();
+
+      // long hair behind body
+      pixelRect(-17,-145,20,78,'#160d20');
+      pixelRect(-25,-125,12,65,'#25102f');
+      pixelRect(-20,-145,5,45,'#6b21a8');
+      pixelRect(5,-145,17,68,'#170c20');
+
+      // legs / boots
+      pixelRect(-19,-50,17,42,'#171725');
+      pixelRect(5,-50,18,42,'#171725');
+      pixelRect(-24,-12,25,12,'#353047');
+      pixelRect(2,-12,27,12,'#353047');
+      pixelRect(-17,-44,7,28,'#a855f7');
+      pixelRect(10,-44,7,28,'#a855f7');
+
+      // torso armor
+      pixelRect(-25,-112,53,62,'#252237');
+      pixelRect(-21,-108,45,47,'#4c2772');
+      pixelRect(-17,-103,37,8,'#b6ff00');
+      pixelRect(-21,-93,44,5,'#a855f7');
+      pixelRect(-27,-110,10,29,'#aaa0bd');
+      pixelRect(22,-110,10,29,'#aaa0bd');
+      pixelRect(-29,-116,15,8,'#d8d1e8');
+      pixelRect(20,-116,15,8,'#d8d1e8');
+      pixelRect(-7,-89,17,20,'#17101f');
+      pixelRect(-3,-85,8,12,'#b6ff00');
+
+      // arms
+      pixelRect(-37,-105,13,39,'#29223b');
+      pixelRect(28,-105,13,39,'#29223b');
+      pixelRect(-41,-72,17,12,'#77708b');
+      pixelRect(27,-72,17,12,'#77708b');
+      pixelRect(-39,-69,12,7,'#a855f7');
+      pixelRect(29,-69,12,7,'#a855f7');
+
+      // neck and head
+      pixelRect(-10,-137,22,17,'#b87865');
+      pixelRect(-17,-166,39,34,'#c98e79');
+      pixelRect(-18,-171,40,13,'#160d20');
+      pixelRect(-19,-162,9,23,'#21102e');
+      pixelRect(13,-160,9,22,'#21102e');
+      pixelRect(-10,-151,5,4,'#fff');
+      pixelRect(8,-151,5,4,'#fff');
+      pixelRect(-9,-150,3,3,'#a855f7');
+      pixelRect(9,-150,3,3,'#a855f7');
+      pixelRect(-3,-138,10,3,'#5b2438');
+
+      // crown-like armored headband
+      pixelRect(-15,-174,35,5,'#a855f7');
+      pixelRect(-11,-179,6,6,'#d8b4fe');
+      pixelRect(0,-182,6,9,'#d8b4fe');
+      pixelRect(11,-179,6,6,'#d8b4fe');
+
+      // sword
+      pixelRect(38,-88,7,55,'#8b8b9b');
+      pixelRect(36,-103,11,17,'#d8d4e5');
+      pixelRect(34,-33,14,7,'#b6ff00');
+      pixelRect(39,-27,5,15,'#5b2b72');
+
+      // sword glow
+      ctx.shadowColor='#b6ff00';ctx.shadowBlur=18;
+      ctx.fillStyle='#d9ff7a';ctx.fillRect(40,-103,3,58);
+      ctx.shadowBlur=0;
+
+      if(player.attack>0){
+        ctx.strokeStyle=player.special>0?'#b6ff00':'#e9d5ff';
+        ctx.lineWidth=player.special>0?13:7;
+        ctx.shadowColor=player.special>0?'#b6ff00':'#a855f7';
+        ctx.shadowBlur=22;
+        ctx.beginPath();
+        ctx.arc(38,-95,player.special>0?115:80,-1.15,.85);
+        ctx.stroke();ctx.shadowBlur=0;
+      }
+
+      ctx.restore();
+    }
+
+    function drawDemon(){
+      const x=boss.x,y=405;
+      const bob=Math.sin(gameTime*3)*4;
+      ctx.save();ctx.translate(x,y+bob);
+      if(boss.hit>0&&Math.floor(gameTime*25)%2===0)ctx.globalAlpha=.45;
+
+      // wings
+      ctx.fillStyle='#260817';
+      ctx.beginPath();ctx.moveTo(-20,-125);ctx.lineTo(-115,-205);ctx.lineTo(-100,-115);ctx.lineTo(-145,-85);ctx.lineTo(-35,-70);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(25,-125);ctx.lineTo(120,-205);ctx.lineTo(100,-115);ctx.lineTo(150,-85);ctx.lineTo(40,-70);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='#9f1239';ctx.lineWidth=5;
+      ctx.beginPath();ctx.moveTo(-20,-125);ctx.lineTo(-115,-205);ctx.lineTo(-100,-115);ctx.lineTo(-145,-85);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(25,-125);ctx.lineTo(120,-205);ctx.lineTo(100,-115);ctx.lineTo(150,-85);ctx.stroke();
+
+      // legs
+      pixelRect(-35,-48,25,45,'#220b18');
+      pixelRect(15,-48,25,45,'#220b18');
+      pixelRect(-44,-8,34,13,'#10070d');
+      pixelRect(13,-8,34,13,'#10070d');
+
+      // body
+      pixelRect(-45,-140,90,95,'#3b0b20');
+      pixelRect(-34,-132,68,72,'#70112e');
+      pixelRect(-12,-125,24,48,'#ff294f');
+      pixelRect(-42,-130,15,47,'#210914');
+      pixelRect(28,-130,15,47,'#210914');
+
+      // arms
+      pixelRect(-64,-130,22,65,'#3d0c20');
+      pixelRect(42,-130,22,65,'#3d0c20');
+      pixelRect(-70,-75,25,17,'#6e1732');
+      pixelRect(45,-75,25,17,'#6e1732');
+
+      // head
+      pixelRect(-34,-184,68,52,'#7f1736');
+      pixelRect(-28,-190,18,18,'#3b0b20');
+      pixelRect(10,-190,18,18,'#3b0b20');
+
+      // horns
+      pixelRect(-32,-210,12,28,'#d7c2d0');
+      pixelRect(-38,-224,10,20,'#d7c2d0');
+      pixelRect(20,-210,12,28,'#d7c2d0');
+      pixelRect(28,-224,10,20,'#d7c2d0');
+
+      // eyes
+      ctx.shadowColor='#ff1744';ctx.shadowBlur=22;
+      pixelRect(-22,-169,15,7,'#ff294f');
+      pixelRect(8,-169,15,7,'#ff294f');
+      ctx.shadowBlur=0;
+      pixelRect(-7,-151,15,5,'#210914');
+
+      if(boss.wind>0){
+        ctx.globalAlpha=.3+Math.sin(gameTime*30)*.3;
+        ctx.fillStyle='#ff1744';
+        ctx.beginPath();ctx.arc(0,-115,65,0,Math.PI*2);ctx.fill();
+        ctx.globalAlpha=1;
+      }
+
+      ctx.restore();
+    }
+
+    function drawEffects(){
+      for(const s of slashes){
+        const alpha=clamp(s.life/s.max,0,1);
+        ctx.save();ctx.globalAlpha=alpha;
+        ctx.strokeStyle=s.color;ctx.lineWidth=s.big?18:8;
+        ctx.shadowColor=s.color;ctx.shadowBlur=s.big?30:18;
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.big?100:70,s.angle-1.1,s.angle+1.1);
+        ctx.stroke();ctx.restore();
+      }
+      for(const b of bolts){
+        ctx.save();
+        ctx.strokeStyle='#ff294f';ctx.lineWidth=7;
+        ctx.shadowColor='#ff1744';ctx.shadowBlur=20;
+        ctx.beginPath();ctx.moveTo(b.x+30,b.y);ctx.lineTo(b.x,b.y+rand(-10,10));ctx.stroke();
+        ctx.restore();
+      }
+      for(const p of particles){
+        ctx.globalAlpha=clamp(p.life/.8,0,1);
+        ctx.fillStyle=p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+      }
+      ctx.globalAlpha=1;
+    }
+
+    function drawCrown(){
+      const t=clamp(crownTime/1.1,0,1);
+      const scale=1-Math.pow(1-t,3);
+      const x=player.x,y=235;
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(scale,scale);
+      ctx.shadowColor='#b6ff00';ctx.shadowBlur=30;
+      ctx.fillStyle='#b6ff00';
+      ctx.beginPath();
+      ctx.moveTo(-55,0);ctx.lineTo(-52,-43);ctx.lineTo(-25,-20);
+      ctx.lineTo(0,-65);ctx.lineTo(25,-20);ctx.lineTo(52,-43);
+      ctx.lineTo(55,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#eaff9b';ctx.fillRect(-55,0,110,12);
+      ctx.fillStyle='#7e22ce';ctx.fillRect(-38,15,76,6);
+      ctx.fillStyle='#fff';
+      ctx.fillRect(-3,-54,7,7);
+      ctx.fillRect(-48,-34,6,6);
+      ctx.fillRect(42,-34,6,6);
+      ctx.restore();
+      ctx.save();
+      ctx.textAlign='center';
+      ctx.font='bold 25px Arial';
+      ctx.fillStyle='#d9ff7a';
+      ctx.shadowColor='#b6ff00';ctx.shadowBlur=18;
+      ctx.fillText('KING OF THE LAST RECKONING',480,75);
+      ctx.restore();
+    }
+
+    function draw(){
+      ctx.save();
+      if(shake>0)ctx.translate(rand(-shake,shake),rand(-shake,shake));
+      drawBackground();
+      drawDemon();
+      drawBloody();
+      drawEffects();
+      if(ended&&boss.hp<=0)drawCrown();
+      if(flash>0){
+        ctx.fillStyle=`rgba(255,255,255,${flash*.5})`;
+        ctx.fillRect(0,0,W,H);
+      }
+      ctx.restore();
+    }
+
+    function loop(now){
+      if(!running)return;
+      const dt=Math.min(.035,(now-last)/1000||.016);
+      last=now;
+      update(dt);
+      draw();
+      if(running)requestAnimationFrame(loop);
+    }
+
+    function initScene(){
+      stars=[];
+      for(let i=0;i<90;i++)stars.push({x:rand(0,W),y:rand(0,260),size:rand(1,3)});
+      resetPreview();
+    }
+
+    function resetPreview(){
+      player={x:240,y:0,hp:100,max:100,attack:0,special:0,hit:0,dodge:0,inv:0,walk:0,face:1};
+      boss={x:730,y:0,hp:180,max:180,attack:0,wind:0,hit:0,phase:0,wait:1.2,face:-1};
+      draw();
+    }
+
+    function bindHold(id,which){
+      const el=root.querySelector(id);
+      el.addEventListener('pointerdown',e=>{
+        e.preventDefault();
+        if(which==='left')moveL=true;
+        if(which==='right')moveR=true;
+      });
+      const stop=()=>{
+        if(which==='left')moveL=false;
+        if(which==='right')moveR=false;
+      };
+      ['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(ev=>el.addEventListener(ev,stop));
+    }
+    bindHold('#bb-left','left');
+    bindHold('#bb-right','right');
+
+    function attackTap(){
+      const now=Date.now();
+      if(now-lastTap<320){
+        clearTimeout(tapTimer);
+        tapTimer=null;
+        lastTap=0;
+        doAttack(2);
+      }else{
+        lastTap=now;
+        tapTimer=setTimeout(()=>{
+          doAttack(1);
+          tapTimer=null;
+        },320);
+      }
+    }
+
+    root.querySelector('#bb-attack').addEventListener('pointerdown',e=>{
+      e.preventDefault();attackTap();
+    });
+
+    root.querySelector('#bb-start').addEventListener('click',reset);
+    root.querySelector('#bb-restart').addEventListener('click',()=>{
+      victoryLoop=false;reset();
+    });
+
+    const keys={};
+    window.addEventListener('keydown',e=>{
+      if(!root.isConnected)return;
+      if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
+      keys[e.key.toLowerCase()]=true;
+      if(e.repeat)return;
+      if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')moveL=true;
+      if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')moveR=true;
+      if(e.key===' '||e.key.toLowerCase()==='j')attackTap();
+    });
+    window.addEventListener('keyup',e=>{
+      keys[e.key.toLowerCase()]=false;
+      if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')moveL=false;
+      if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')moveR=false;
+    });
+    window.addEventListener('blur',()=>{moveL=false;moveR=false;});
+
+    initScene();
+  })();
+  </script>
 </div>
 
-<!-- Zweites Bild (öffnet Chat) -->
-<div style="margin:40px 0;">
-<img id="brain2" src="https://raw.githubusercontent.com/BloodyBitcoin/BloodyBitcoin-/main/869088CC-75E2-4761-B6CD-0D43717E1A26.png"
-alt="HC-3B Neural Core"
-style="max-width:90%; border-radius:10px; box-shadow:0 0 15px rgba(0,0,0,0.3); transition:opacity 1s ease; cursor:pointer;">
-<p style="font-size:0.9em; color:#444;">Abb. 2 — HC-3B neuronaler Kern – Portal aktivieren</p>
-</div>
-
-<!-- Chat-Fenster -->
-<div id="chat" style="display:none; background:#f4f4f4; color:#000; border:1px solid #ccc; border-radius:12px; width:90%; max-width:600px; margin:40px auto; padding:20px; box-shadow:0 0 15px rgba(0,0,0,0.2);">
-<h2 style="font-size:1.2em;">🧠 HC-3B Chat Portal</h2>
-<div id="windowChat" style="height:250px; overflow-y:auto; text-align:left; font-family:'Courier New', monospace; background:white; border:1px solid #ddd; padding:10px; margin-top:10px; border-radius:8px;"></div>
-<form id="form" style="margin-top:15px; display:flex; gap:10px;">
-<input id="input" type="text" placeholder="Schreibe eine Nachricht an HC-3B..." style="flex:1; padding:10px; border:1px solid #ccc; border-radius:6px; background:#fff; color:#000;">
-<button type="submit" style="background:black; color:white; border:none; padding:10px 20px; border-radius:6px; font-weight:bold; cursor:pointer;">Senden</button>
-</form>
-</div>
-
-<hr style="margin:60px auto; border:0; border-top:1px solid #999; width:70%;">
-
-<!-- Widmung -->
-<footer style="font-size:0.9em; color:#444; max-width:800px; margin:auto;">
-<p><strong>HC-3B Neural Interface</strong> ist ein unabhängiges, dezentrales Forschungsprojekt.</p>
-<p>Entwicklung & technische Umsetzung: <strong>BloodyBitcoin</strong></p>
-<p>Idee, Konzeption & geistiges Eigentum: <strong>Chris R. Herloch</strong></p>
-<p>© Alle Rechte vorbehalten. Patent- & Schutzrechte registriert. Nicht autorisierte Nutzung oder Reproduktion ist untersagt.</p>
-</footer>
-</section>
-
-<!-- Effekte + Chat Logik -->
-<script>
-const brain1 = document.getElementById("brain1");
-const brain2 = document.getElementById("brain2");
-const chat = document.getElementById("chat");
-const form = document.getElementById("form");
-const input = document.getElementById("input");
-const windowChat = document.getElementById("windowChat");
-
-// Klick auf erstes oder zweites Bild -> Fade-Out + Chat aktivieren
-[brain1, brain2].forEach(img => {
-img.addEventListener("click", () => {
-img.style.opacity = "0";
-setTimeout(() => {
-img.style.display = "none";
-chat.style.display = "block";
-window.scrollTo({ top: chat.offsetTop - 50, behavior: 'smooth' });
-}, 1000);
-});
-});
-
-// Chat-Funktion
-form.addEventListener("submit", (e) => {
-e.preventDefault();
-const msg = input.value.trim();
-if (!msg) return;
-windowChat.innerHTML += `<p><strong>Du:</strong> ${msg}</p>`;
-input.value = "";
-setTimeout(() => {
-windowChat.innerHTML += `<p style="color:#555;"><strong>HC-3B:</strong> Anfrage verarbeitet... neuronale Antwort generiert.</p>`;
-windowChat.scrollTop = windowChat.scrollHeight;
-}, 600);
-});
-</script>
 <!-- =============================== -->
 <!-- HC-3B: Organisches Herzmodul -->
 <!-- =============================== -->
