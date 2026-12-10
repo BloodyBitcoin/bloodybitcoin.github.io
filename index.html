@@ -4857,3 +4857,1095 @@ animation:pulse 3s infinite;
 
 })();
 </script>
+
+<!-- =====================================================
+ BLOODYBITCOIN — ARMORED GALACTIC ARRIVAL V2
+===================================================== -->
+
+<section id="bb-armored-galaxy">
+
+  <div class="bb-galaxy-background"></div>
+  <canvas id="bb-galaxy-canvas"></canvas>
+
+  <!-- ONLY INTRO TITLE -->
+  <div class="bb-galaxy-intro">
+    <div class="bb-intro-line"></div>
+    <h2>THE NEXT EVOLUTION</h2>
+    <div class="bb-intro-line bottom"></div>
+  </div>
+
+  <!-- ARMORED B -->
+  <div class="bb-armor-stage">
+
+    <div class="bb-energy-ring bb-ring-one"></div>
+    <div class="bb-energy-ring bb-ring-two"></div>
+    <div class="bb-armor-glow"></div>
+
+    <img
+      class="bb-armor-image"
+      src="https://raw.githubusercontent.com/BloodyBitcoin/bloodybitcoin.github.io/main/IMG_6115.jpeg"
+      alt="Armored Bloody"
+      loading="lazy"
+    />
+
+    <div class="bb-image-flare"></div>
+
+  </div>
+
+  <!-- STATUS -->
+  <div class="bb-cosmic-status">
+    <span class="bb-status-dot"></span>
+    SOMETHING POWERFUL IS COMING
+    <span class="bb-status-dot"></span>
+  </div>
+
+  <!-- MOVING BANNER -->
+  <div class="bb-banner-outer">
+    <div class="bb-banner">
+      <div class="bb-banner-track">
+
+        <span>ARMORED BLOODY SOON!</span>
+        <i>✦</i>
+        <span class="bb-green">ARMORED BLOODY SOON!</span>
+        <i>✦</i>
+        <span>ARMORED BLOODY SOON!</span>
+        <i>✦</i>
+        <span class="bb-green">ARMORED BLOODY SOON!</span>
+        <i>✦</i>
+
+        <span>ARMORED BLOODY SOON!</span>
+        <i>✦</i>
+        <span class="bb-green">ARMORED BLOODY SOON!</span>
+        <i>✦</i>
+        <span>ARMORED BLOODY SOON!</span>
+        <i>✦</i>
+        <span class="bb-green">ARMORED BLOODY SOON!</span>
+        <i>✦</i>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="bb-galaxy-footer">
+    <div class="bb-footer-symbol">B</div>
+    <div class="bb-footer-title">BLOODYBITCOIN</div>
+    <div class="bb-footer-subtitle">
+      BUILT DIFFERENT. ARMORED FOREVER.
+    </div>
+    <div class="bb-footer-line"></div>
+  </div>
+
+</section>
+
+
+<style>
+
+/* =========================================
+   MAIN
+========================================= */
+
+#bb-armored-galaxy {
+  position: relative;
+  width: 100%;
+  min-height: 950px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #010102;
+  color: white;
+  padding: 85px 0 55px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#bb-armored-galaxy * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   DARK GALAXY
+========================================= */
+
+#bb-armored-galaxy .bb-galaxy-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(65, 15, 105, .11),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 15% 65%,
+      rgba(20, 50, 35, .045),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 85% 20%,
+      rgba(65, 20, 100, .07),
+      transparent 40%
+    ),
+    #010102;
+
+  animation: bb-nebula 18s ease-in-out infinite alternate;
+}
+
+@keyframes bb-nebula {
+  from {
+    filter: brightness(.75);
+    transform: scale(1);
+  }
+  to {
+    filter: brightness(1.15);
+    transform: scale(1.06);
+  }
+}
+
+/* =========================================
+   CANVAS
+========================================= */
+
+#bb-galaxy-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* =========================================
+   INTRO — ONLY THE NEXT EVOLUTION
+========================================= */
+
+#bb-armored-galaxy .bb-galaxy-intro {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+#bb-armored-galaxy .bb-intro-line {
+  width: 48px;
+  height: 1px;
+  margin: 0 auto 20px;
+  background: #9c45e9;
+  box-shadow: 0 0 12px #a000ff;
+}
+
+#bb-armored-galaxy .bb-intro-line.bottom {
+  margin: 19px auto 0;
+  width: 30px;
+  opacity: .5;
+}
+
+#bb-armored-galaxy .bb-galaxy-intro h2 {
+  margin: 0;
+  padding: 0 8px;
+
+  font-size: clamp(19px, 4vw, 32px);
+  font-weight: 900;
+  letter-spacing: 7px;
+
+  color: #e9ddf5;
+
+  text-shadow:
+    0 0 8px rgba(175, 70, 255, .6),
+    0 0 22px rgba(120, 0, 255, .3);
+}
+
+/* =========================================
+   ARMOR STAGE
+========================================= */
+
+#bb-armored-galaxy .bb-armor-stage {
+  position: relative;
+  z-index: 3;
+
+  width: min(94%, 680px);
+  margin: 0 auto;
+
+  aspect-ratio: 1 / 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#bb-armored-galaxy .bb-armor-image {
+  position: relative;
+  z-index: 3;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 12px rgba(160, 0, 255, .45))
+    drop-shadow(0 0 35px rgba(90, 0, 180, .25));
+
+  animation: bb-armor-float 6s ease-in-out infinite;
+}
+
+@keyframes bb-armor-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* =========================================
+   ENERGY RINGS
+========================================= */
+
+#bb-armored-galaxy .bb-energy-ring {
+  position: absolute;
+  z-index: 1;
+
+  width: 88%;
+  height: 88%;
+
+  border: 1px solid rgba(164, 0, 255, .15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#bb-armored-galaxy .bb-ring-one {
+  transform: rotateX(68deg) rotateZ(-20deg);
+  box-shadow: 0 0 20px rgba(150, 0, 255, .12);
+  animation: bb-ring-spin 25s linear infinite;
+}
+
+#bb-armored-galaxy .bb-ring-two {
+  width: 105%;
+  height: 105%;
+  border-color: rgba(0, 255, 90, .08);
+  transform: rotateX(68deg) rotateZ(35deg);
+  animation: bb-ring-spin 35s linear infinite reverse;
+}
+
+@keyframes bb-ring-spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+/* =========================================
+   GLOW
+========================================= */
+
+#bb-armored-galaxy .bb-armor-glow {
+  position: absolute;
+  z-index: 0;
+
+  width: 55%;
+  height: 55%;
+
+  border-radius: 50%;
+  background: #7100c9;
+  filter: blur(100px);
+  opacity: .14;
+
+  animation: bb-energy-pulse 5s ease-in-out infinite;
+}
+
+@keyframes bb-energy-pulse {
+  0%, 100% {
+    opacity: .09;
+    transform: scale(.85);
+  }
+  50% {
+    opacity: .25;
+    transform: scale(1.15);
+  }
+}
+
+/* =========================================
+   METALLIC REFLECTION
+========================================= */
+
+#bb-armored-galaxy .bb-image-flare {
+  position: absolute;
+  z-index: 4;
+  inset: 10%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255,255,255,.13) 49%,
+    rgba(170,50,255,.12) 51%,
+    transparent 65%
+  );
+
+  background-size: 250% 100%;
+  mix-blend-mode: screen;
+  animation: bb-metal-flare 8s ease-in-out infinite;
+}
+
+@keyframes bb-metal-flare {
+  0%, 30% { background-position: 150% 0; }
+  65%, 100% { background-position: -150% 0; }
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+#bb-armored-galaxy .bb-cosmic-status {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: -5px auto 45px;
+
+  color: #9b91a6;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+#bb-armored-galaxy .bb-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #00ff66;
+  box-shadow: 0 0 12px #00ff66;
+  animation: bb-dot-pulse 1.5s infinite;
+}
+
+@keyframes bb-dot-pulse {
+  50% {
+    opacity: .2;
+    box-shadow: 0 0 2px #00ff66;
+  }
+}
+
+/* =========================================
+   MOVING BANNER
+========================================= */
+
+#bb-armored-galaxy .bb-banner-outer {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  padding: 19px 0;
+  overflow: hidden;
+
+  background: rgba(5, 3, 9, .96);
+
+  border-top: 2px solid #8e24ff;
+  border-bottom: 2px solid #00e95a;
+
+  box-shadow:
+    0 0 20px rgba(150, 0, 255, .2),
+    inset 0 0 20px rgba(100, 0, 255, .08);
+}
+
+#bb-armored-galaxy .bb-banner {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+#bb-armored-galaxy .bb-banner-track {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  width: max-content;
+  white-space: nowrap;
+  animation: bb-banner-scroll 25s linear infinite;
+}
+
+#bb-armored-galaxy .bb-banner-track span {
+  font-size: clamp(20px, 4vw, 36px);
+  font-weight: 1000;
+  letter-spacing: 3px;
+  color: #e7d4ff;
+
+  text-shadow:
+    0 0 5px #b000ff,
+    0 0 15px #9d00ff,
+    0 0 30px #7000ff;
+}
+
+#bb-armored-galaxy .bb-banner-track .bb-green {
+  color: #65ff91;
+
+  text-shadow:
+    0 0 5px #00ff55,
+    0 0 15px #00ff55,
+    0 0 30px #00cc44;
+}
+
+#bb-armored-galaxy .bb-banner-track i {
+  color: #b000ff;
+  font-size: 25px;
+  font-style: normal;
+  text-shadow: 0 0 15px #b000ff;
+}
+
+@keyframes bb-banner-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+#bb-armored-galaxy .bb-galaxy-footer {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding-top: 45px;
+}
+
+#bb-armored-galaxy .bb-footer-symbol {
+  font-size: 45px;
+  font-weight: 1000;
+  color: #a84bff;
+
+  text-shadow:
+    0 0 10px #9c00ff,
+    0 0 30px #7700ff;
+
+  animation: bb-footer-pulse 3s ease-in-out infinite;
+}
+
+@keyframes bb-footer-pulse {
+  50% {
+    text-shadow:
+      0 0 20px #b500ff,
+      0 0 50px #8500ff;
+  }
+}
+
+#bb-armored-galaxy .bb-footer-title {
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 7px;
+  font-weight: bold;
+  color: #ded0ee;
+}
+
+#bb-armored-galaxy .bb-footer-subtitle {
+  margin-top: 12px;
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: #74657f;
+}
+
+#bb-armored-galaxy .bb-footer-line {
+  width: 100px;
+  height: 1px;
+  margin: 25px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a000ff,
+    #00ff66,
+    transparent
+  );
+
+  box-shadow: 0 0 10px #a000ff;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  #bb-armored-galaxy {
+    min-height: 0;
+    padding: 75px 0 45px;
+  }
+
+  #bb-armored-galaxy .bb-galaxy-intro h2 {
+    font-size: 19px;
+    letter-spacing: 4px;
+  }
+
+  #bb-armored-galaxy .bb-armor-stage {
+    width: 100%;
+  }
+
+  #bb-armored-galaxy .bb-cosmic-status {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    margin-bottom: 35px;
+  }
+
+  #bb-armored-galaxy .bb-banner-track {
+    gap: 22px;
+    animation-duration: 19s;
+  }
+
+  #bb-armored-galaxy .bb-banner-track span {
+    font-size: 21px;
+    letter-spacing: 1px;
+  }
+
+  #bb-armored-galaxy .bb-footer-title {
+    letter-spacing: 4px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  #bb-armored-galaxy *,
+  #bb-armored-galaxy *::before,
+  #bb-armored-galaxy *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+</style>
+
+
+<script>
+(function() {
+
+  const section = document.getElementById("bb-armored-galaxy");
+
+  if (!section || section.dataset.initialized) return;
+  section.dataset.initialized = "true";
+
+  const canvas = section.querySelector("#bb-galaxy-canvas");
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let width = 0;
+  let height = 0;
+  let stars = [];
+  let comets = [];
+  let dust = [];
+  let animationId = null;
+  let lastTime = 0;
+  let lastComet = 0;
+
+  const starColors = [
+    "#ffffff",
+    "#fff9e8",
+    "#ffe9a6",
+    "#ffffff",
+    "#d9c9ff",
+    "#b66aff",
+    "#00ff66"
+  ];
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function resize() {
+
+    const rect = section.getBoundingClientRect();
+
+    width = rect.width;
+    height = rect.height;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    createStars();
+    createDust();
+
+  }
+
+  /* =====================================
+     PIXEL STARS
+  ===================================== */
+
+  function createStars() {
+
+    stars = [];
+
+    const amount = Math.min(
+      Math.floor(width * height / 1400),
+      600
+    );
+
+    for (let i = 0; i < amount; i++) {
+
+      stars.push({
+        x: random(0, width),
+        y: random(0, height),
+        size: random(1, 3),
+        color: starColors[
+          Math.floor(random(0, starColors.length))
+        ],
+        alpha: random(.25, .95),
+        speed: random(.3, 1.5),
+        phase: random(0, 10),
+        sparkle: Math.random() > .94
+      });
+
+    }
+
+  }
+
+  /* =====================================
+     PIXEL DUST
+  ===================================== */
+
+  function createDust() {
+
+    dust = [];
+
+    for (let i = 0; i < 90; i++) {
+
+      dust.push({
+        x: random(0, width),
+        y: random(0, height),
+        size: random(1, 3),
+        color: Math.random() > .5 ? "#6f36a0" : "#b2a1c0",
+        alpha: random(.08, .3),
+        speed: random(.1, .35)
+      });
+
+    }
+
+  }
+
+  /* =====================================
+     REALISTIC PIXEL MOON
+  ===================================== */
+
+  function drawMoon(time) {
+
+    const cell = width < 600 ? 3 : 4;
+
+    const radius = Math.min(width * .09, 48);
+
+    if (radius < 15) return;
+
+    const cx = width * .85;
+    const cy = height * .13;
+
+    const r = radius;
+
+    // Soft lunar halo
+    const glow = ctx.createRadialGradient(
+      cx, cy, r * .5,
+      cx, cy, r * 2.2
+    );
+
+    glow.addColorStop(0, "rgba(220,210,190,.09)");
+    glow.addColorStop(1, "rgba(220,210,190,0)");
+
+    ctx.fillStyle = glow;
+    ctx.fillRect(
+      cx - r * 2.2,
+      cy - r * 2.2,
+      r * 4.4,
+      r * 4.4
+    );
+
+    // Pixelated lunar surface
+    for (let y = -r; y <= r; y += cell) {
+
+      for (let x = -r; x <= r; x += cell) {
+
+        const distance = x*x + y*y;
+
+        if (distance > r*r) continue;
+
+        const nx = x / r;
+        const ny = y / r;
+
+        // Spherical lighting from upper left
+        const nz = Math.sqrt(
+          Math.max(0, 1 - nx*nx - ny*ny)
+        );
+
+        const light = Math.max(
+          0,
+          nx * -.48 + ny * -.38 + nz * .78
+        );
+
+        const shade = Math.floor(35 + light * 175);
+
+        // Crater positions
+        const craters = [
+          [-.35, -.28, .17],
+          [.25, -.45, .11],
+          [.48, .05, .19],
+          [-.48, .34, .13],
+          [.05, .38, .20],
+          [-.05, -.02, .10],
+          [.32, .35, .08],
+          [-.65, -.10, .07],
+          [.65, -.40, .07]
+        ];
+
+        let craterShade = 0;
+
+        craters.forEach(c => {
+
+          const dx = nx - c[0];
+          const dy = ny - c[1];
+
+          const d = Math.sqrt(dx*dx + dy*dy);
+
+          if (d < c[2]) {
+
+            const edge = d / c[2];
+
+            craterShade = Math.max(
+              craterShade,
+              (1 - edge) * 55 + 12
+            );
+
+          }
+
+        });
+
+        const finalShade = Math.max(
+          20,
+          shade - craterShade
+        );
+
+        const noise = Math.floor(
+          ((Math.floor(x / cell) * 17 +
+            Math.floor(y / cell) * 13) % 17)
+        );
+
+        const v = Math.max(
+          18,
+          Math.min(255, finalShade + noise)
+        );
+
+        // Moon surface color
+        const red = Math.min(255, v);
+        const green = Math.min(255, v + 1);
+        const blue = Math.min(255, v + 5);
+
+        ctx.fillStyle = `rgb(${red},${green},${blue})`;
+
+        ctx.fillRect(
+          Math.round(cx + x),
+          Math.round(cy + y),
+          cell,
+          cell
+        );
+
+      }
+
+    }
+
+    // Pixel shadow on right side
+    ctx.fillStyle = "rgba(0,0,0,.24)";
+
+    for (let y = -r; y <= r; y += cell) {
+      for (let x = -r; x <= r; x += cell) {
+
+        if (x*x + y*y > r*r) continue;
+
+        const nx = x/r;
+
+        if (nx > .45) {
+
+          ctx.fillRect(
+            Math.round(cx+x),
+            Math.round(cy+y),
+            cell,
+            cell
+          );
+
+        }
+
+      }
+    }
+
+    // Bright pixel highlights
+    ctx.fillStyle = "rgba(255,255,255,.4)";
+    ctx.fillRect(cx-r*.45, cy-r*.58, cell*2, cell);
+    ctx.fillRect(cx-r*.55, cy-r*.42, cell, cell);
+
+  }
+
+  /* =====================================
+     SHOOTING STARS
+  ===================================== */
+
+  function createComet() {
+
+    const colors = [
+      "#ffffff",
+      "#fff2bc",
+      "#ffe4a0",
+      "#ffffff",
+      "#b66aff",
+      "#00ff66"
+    ];
+
+    comets.push({
+
+      x: random(-width*.1, width*.85),
+      y: random(-height*.1, height*.7),
+
+      vx: random(3, 7),
+      vy: random(2, 5),
+
+      length: random(25, 65),
+
+      color: colors[
+        Math.floor(random(0, colors.length))
+      ],
+
+      life: 1,
+      decay: random(.003, .007)
+
+    });
+
+  }
+
+  function drawComets() {
+
+    comets.forEach(comet => {
+
+      comet.x += comet.vx;
+      comet.y += comet.vy;
+      comet.life -= comet.decay;
+
+      // Pixel trail
+      for (let i = 0; i < comet.length; i += 4) {
+
+        const fade = 1 - i/comet.length;
+
+        ctx.globalAlpha = Math.max(
+          0,
+          comet.life * fade
+        );
+
+        ctx.fillStyle = comet.color;
+
+        ctx.fillRect(
+          Math.round(comet.x - comet.vx*i*.8),
+          Math.round(comet.y - comet.vy*i*.8),
+          3,
+          3
+        );
+
+      }
+
+      // Bright white comet head
+      ctx.globalAlpha = Math.max(0, comet.life);
+
+      ctx.fillStyle = "#ffffff";
+
+      ctx.fillRect(
+        Math.round(comet.x),
+        Math.round(comet.y),
+        4,
+        4
+      );
+
+      // Small light burst
+      if (comet.life > .8) {
+
+        ctx.fillRect(
+          Math.round(comet.x-3),
+          Math.round(comet.y+1),
+          10,
+          1
+        );
+
+      }
+
+    });
+
+    comets = comets.filter(comet =>
+      comet.life > 0 &&
+      comet.x < width+100 &&
+      comet.y < height+100
+    );
+
+    ctx.globalAlpha = 1;
+
+  }
+
+  /* =====================================
+     DRAW FRAME
+  ===================================== */
+
+  function draw(time) {
+
+    ctx.clearRect(0, 0, width, height);
+
+    const seconds = time/1000;
+
+    // Stars
+    stars.forEach(star => {
+
+      const pulse = .5 + Math.sin(
+        seconds * star.speed + star.phase
+      ) * .5;
+
+      ctx.globalAlpha =
+        star.alpha * (.35 + pulse*.65);
+
+      ctx.fillStyle = star.color;
+
+      ctx.fillRect(
+        Math.round(star.x),
+        Math.round(star.y),
+        star.size,
+        star.size
+      );
+
+      // Occasional sparkling stars
+      if (star.sparkle && pulse > .94) {
+
+        ctx.fillRect(
+          star.x-3,
+          star.y+1,
+          8,
+          1
+        );
+
+        ctx.fillRect(
+          star.x+1,
+          star.y-3,
+          1,
+          8
+        );
+
+      }
+
+    });
+
+    // Subtle cosmic dust
+    dust.forEach(pixel => {
+
+      pixel.y -= pixel.speed*.15;
+
+      if (pixel.y < 0) {
+        pixel.y = height;
+        pixel.x = random(0,width);
+      }
+
+      ctx.globalAlpha = pixel.alpha;
+      ctx.fillStyle = pixel.color;
+
+      ctx.fillRect(
+        Math.round(pixel.x),
+        Math.round(pixel.y),
+        pixel.size,
+        pixel.size
+      );
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    // Pixel moon
+    drawMoon(time);
+
+    // Shooting stars
+    drawComets();
+
+    // Random shooting star intervals
+    if (time - lastComet > random(900, 2200)) {
+
+      createComet();
+      lastComet = time;
+
+    }
+
+    ctx.globalAlpha = 1;
+
+  }
+
+  /* =====================================
+     ANIMATION LOOP
+  ===================================== */
+
+  function animate(time) {
+
+    if (time-lastTime < 30) {
+      animationId = requestAnimationFrame(animate);
+      return;
+    }
+
+    lastTime = time;
+
+    draw(time);
+
+    animationId = requestAnimationFrame(animate);
+
+  }
+
+  /* =====================================
+     START
+  ===================================== */
+
+  resize();
+
+  if (!reducedMotion) {
+    animationId = requestAnimationFrame(animate);
+  } else {
+    draw(0);
+  }
+
+  window.addEventListener("resize", resize);
+
+  /* Pause outside viewport */
+
+  if ("IntersectionObserver" in window && !reducedMotion) {
+
+    const observer = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          if (!animationId) {
+            lastTime = 0;
+            animationId = requestAnimationFrame(animate);
+          }
+
+        } else {
+
+          if (animationId) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+          }
+
+        }
+
+      });
+
+    }, { threshold: 0 });
+
+    observer.observe(section);
+
+  }
+
+})();
+</script>
