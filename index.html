@@ -1988,7 +1988,24 @@ lock.style.transform = `scale(${1 + Math.sin(Date.now() / 300) * 0.05})`;
 
 <div id="bb-last-reckoning">
 <style>
-#bb-last-reckoning{background:#080510;color:white;border:1px solid #48245e;border-radius:16px;overflow:hidden;font-family:Arial,sans-serif;user-select:none}
+#bb-last-reckoning{
+ width:80%;
+ max-width:1200px;
+ margin:0 auto;
+ background:#080510;
+ color:white;
+ border:1px solid #a855f7;
+ border-radius:16px;
+ overflow:hidden;
+ font-family:Arial,sans-serif;
+ user-select:none;
+ box-shadow:0 0 12px #a855f7,0 0 28px #8b35d0,0 0 55px rgba(168,85,247,.35),inset 0 0 18px rgba(168,85,247,.12);
+ animation:bbEnergyFrame 3s ease-in-out infinite alternate;
+}
+@keyframes bbEnergyFrame{
+ from{box-shadow:0 0 9px #8b35d0,0 0 22px rgba(168,85,247,.35),inset 0 0 12px rgba(168,85,247,.1);border-color:#9145c8}
+ to{box-shadow:0 0 17px #c46aff,0 0 42px rgba(168,85,247,.65),inset 0 0 20px rgba(168,85,247,.2);border-color:#e0a7ff}
+}
 #bb-last-reckoning *{box-sizing:border-box}
 #bb-last-reckoning .top{padding:14px;background:#10091a;display:flex;justify-content:space-between;align-items:center}
 #bb-last-reckoning .heading{font-size:clamp(14px,3vw,22px);font-weight:1000;color:#e5c4ff;text-shadow:0 0 15px #a855f7}
@@ -2016,7 +2033,12 @@ lock.style.transform = `scale(${1 + Math.sin(Date.now() / 300) * 0.05})`;
 #bb-last-reckoning .overlay.show{display:flex}
 #bb-last-reckoning .overlay h2{font-size:38px;color:#e5c4ff;text-shadow:0 0 20px #a855f7}
 #bb-last-reckoning .restart{padding:12px 25px;border:1px solid #d59bff;border-radius:10px;background:#381451;color:white;font-weight:bold}
-@media(max-width:520px){#bb-last-reckoning .stage{aspect-ratio:1.15;min-height:280px}#bb-last-reckoning .controls{grid-template-columns:repeat(3,1fr)}#bb-last-reckoning .special{grid-column:span 3}}
+@media(max-width:520px){
+ #bb-last-reckoning{width:100%;max-width:none}
+ #bb-last-reckoning .stage{aspect-ratio:1.15;min-height:280px}
+ #bb-last-reckoning .controls{grid-template-columns:repeat(3,1fr)}
+ #bb-last-reckoning .special{grid-column:span 3}
+}
 </style>
 
 <div class="top">
@@ -2080,7 +2102,6 @@ const rand=(a,b)=>a+Math.random()*(b-a);
 const lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 
-/* Zeitbasierte Bewegung: 1 entspricht einem ursprünglichen 60-FPS-Frame */
 const FRAME_RATE=60;
 
 let audio=null,time=0,last=0,shake=0,over=false;
@@ -2129,6 +2150,86 @@ const impactSound=()=>{tone(80,.3,'square',.055);tone(55,.4,'sine',.04);noise(.2
 const thunderSound=()=>{noise(.32,.075,2400);tone(75,.35,'sawtooth',.04)};
 const shieldSound=()=>{tone(420,.18,'sine',.045);tone(680,.28,'triangle',.035);noise(.25,.035,1700)};
 
+/* =====================================================
+   EIGENE SIEGES-MELODIE — 30 SEKUNDEN
+===================================================== */
+
+function victoryNote(freq,start,duration,volume=.025,type='sine'){
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  const o=audio.createOscillator();
+  const g=audio.createGain();
+  const t=audio.currentTime+start;
+
+  o.type=type;
+  o.frequency.setValueAtTime(freq,t);
+  o.frequency.setValueAtTime(freq*1.015,t+duration*.35);
+
+  g.gain.setValueAtTime(.001,t);
+  g.gain.linearRampToValueAtTime(volume,t+.12);
+  g.gain.setValueAtTime(volume*.8,t+duration*.55);
+  g.gain.exponentialRampToValueAtTime(.001,t+duration);
+
+  o.connect(g);
+  g.connect(audio.destination);
+  o.start(t);
+  o.stop(t+duration+.03);
+ }catch(e){}
+}
+
+function playVictoryMusic(){
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume();
+
+  /* Sanfter, atmosphärischer Beginn */
+  const opening=[
+   [130.81,0,3.8],[196,0,3.8],[261.63,0,3.8],
+   [164.81,3.5,3.5],[246.94,3.5,3.5],[329.63,3.5,3.5]
+  ];
+  opening.forEach(n=>victoryNote(n[0],n[1],n[2],.018,'sine'));
+
+  /* Aufsteigende Melodie */
+  const melody=[
+   [261.63,1.0,.8],[329.63,2.0,.8],[392,3.0,1.1],
+   [523.25,4.5,1.0],[392,5.7,.8],[329.63,6.7,.9],
+   [293.66,8.0,1.0],[349.23,9.1,1.0],[440,10.2,1.2],
+   [523.25,11.8,1.0],[587.33,13.0,1.1],
+   [659.25,14.4,1.4],[587.33,16.0,.9],
+   [523.25,17.0,1.0],[659.25,18.2,1.2],
+   [783.99,19.7,1.5],[659.25,21.5,1.0],
+   [783.99,22.7,1.1],[880,24.0,1.5],
+   [783.99,25.8,1.0],[659.25,27.0,1.2],
+   [523.25,28.4,1.5]
+  ];
+  melody.forEach((n,i)=>victoryNote(n[0],n[1],n[2],i>14?.035:.027,'triangle'));
+
+  /* Tiefe, warme Akkorde */
+  const chords=[
+   [130.81,7.5,3.5],[164.81,7.5,3.5],[196,7.5,3.5],
+   [146.83,11,3.5],[220,11,3.5],[261.63,11,3.5],
+   [174.61,15,4],[261.63,15,4],[349.23,15,4],
+   [196,19,4],[293.66,19,4],[392,19,4],
+   [174.61,23,3.5],[261.63,23,3.5],[349.23,23,3.5],
+   [130.81,26.5,3.5],[196,26.5,3.5],[261.63,26.5,3.5]
+  ];
+  chords.forEach(n=>victoryNote(n[0],n[1],n[2],.017,'sine'));
+
+  /* Glockenartige Akzente */
+  [[523.25,2.5],[659.25,6.2],[783.99,10.5],[1046.5,14.8],
+   [1174.66,18.5],[1318.51,22.5],[1567.98,26],[1046.5,29]]
+   .forEach(n=>victoryNote(n[0],n[1],1.2,.018,'sine'));
+
+  /* Dramatische Klangakzente passend zur Szene */
+  victoryNote(65,0,2.2,.055,'sine');
+  victoryNote(98,5,1.6,.035,'triangle');
+  victoryNote(73.42,10.5,2,.04,'sine');
+  victoryNote(110,16.5,2.5,.04,'triangle');
+  victoryNote(146.83,22,2.2,.035,'sine');
+  victoryNote(261.63,27.5,2.2,.035,'sine');
+ }catch(e){}
+}
+
 function burst(x,y,color,count=20,power=5){
  for(let i=0;i<count;i++){
   const a=rand(0,Math.PI*2),s=rand(1,power);
@@ -2136,7 +2237,6 @@ function burst(x,y,color,count=20,power=5){
  }
 }
 
-/* Blitz-Segmente nur einmal erzeugen statt bei jedem Rendern neu */
 function createLightningSegments(x){
  const segments=[];
  let px=x,py=25;
@@ -2199,9 +2299,9 @@ function finish(win){
   victoryTime=0;
   victoryFinished=false;
   createVictoryPixels();
-  tone(65,.8,'sine',.055);
-  setTimeout(()=>{if(victoryActive){tone(260,.7,'triangle',.04);tone(390,.9,'sine',.035)}},900);
-  setTimeout(()=>{if(victoryActive){tone(520,1,'sine',.04);tone(780,1.2,'triangle',.035)}},2300);
+  playVictoryMusic();
+  noise(.8,.055,500);
+  tone(65,1.2,'sine',.055);
  }else{
   $('bbresult').textContent='DEFEAT';
   $('bbresultText').textContent='The darkness has won this round. Rise again.';
@@ -2919,12 +3019,6 @@ function draw(){
  c.restore();
 }
 
-/* 
-   Render-Schleife:
-   dt wird in Sekunden gemessen.
-   Die Bewegungen werden mit dt * 60 skaliert.
-   So bleibt die Geschwindigkeit bei 30, 60 oder 120 FPS vergleichbar.
-*/
 function loop(stamp){
  if(!root.isConnected)return;
 
