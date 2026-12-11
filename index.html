@@ -2080,6 +2080,9 @@ const rand=(a,b)=>a+Math.random()*(b-a);
 const lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 
+/* Zeitbasierte Bewegung: 1 entspricht einem ursprünglichen 60-FPS-Frame */
+const FRAME_RATE=60;
+
 let audio=null,time=0,last=0,shake=0,over=false;
 let victoryActive=false,victoryTime=0,victoryFinished=false;
 let victoryPixels=[],victoryPetals=[];
@@ -2133,6 +2136,18 @@ function burst(x,y,color,count=20,power=5){
  }
 }
 
+/* Blitz-Segmente nur einmal erzeugen statt bei jedem Rendern neu */
+function createLightningSegments(x){
+ const segments=[];
+ let px=x,py=25;
+ while(py<FLOOR-30){
+  py+=rand(35,75);
+  px+=rand(-38,38);
+  segments.push({x:px,y:py});
+ }
+ return segments;
+}
+
 function createVictoryPixels(){
  victoryPixels=[];
  const colors=['#ff3156','#d92750','#ff718b','#8e173b','#421329','#c74dff','#ff9eae'];
@@ -2184,7 +2199,6 @@ function finish(win){
   victoryTime=0;
   victoryFinished=false;
   createVictoryPixels();
-  // Der Siegessound baut sich langsam auf
   tone(65,.8,'sine',.055);
   setTimeout(()=>{if(victoryActive){tone(260,.7,'triangle',.04);tone(390,.9,'sine',.035)}},900);
   setTimeout(()=>{if(victoryActive){tone(520,1,'sine',.04);tone(780,1.2,'triangle',.035)}},2300);
@@ -2253,7 +2267,8 @@ function greenAttack(){
   if(!horse)horse={x:player.x+player.face*35,vx:player.face*13,life:1.8,hit:false,frame:0};
   greenSound();tone(95,.3,'square',.035);
  }else if(a===1){
-  lightnings.push({x:demon.x+rand(-75,75),life:.85,max:.85,green:true,hit:false});
+  const x=demon.x+rand(-75,75);
+  lightnings.push({x,segments:createLightningSegments(x),life:.85,max:.85,green:true,hit:false});
   thunderSound();tone(510,.15,'triangle',.025);
  }else{
   dragon={x:player.x+player.face*45,y:FLOOR-170,vx:player.face*15,life:1.7,hit:false,frame:0};
@@ -2275,7 +2290,8 @@ function fireBossAttack(){
   bolts.push({x:demon.x-60,y:FLOOR-135,vx:-7.5,vy:-2,r:23,life:2.8,type:'fire',hit:false});
   tone(100,.22,'square',.035);noise(.18,.04,900);
  }else if(demon.type===1){
-  lightnings.push({x:player.x+rand(-65,65),life:.85,max:.85,enemy:true,hit:false});
+  const x=player.x+rand(-65,65);
+  lightnings.push({x,segments:createLightningSegments(x),life:.85,max:.85,enemy:true,hit:false});
   thunderSound();
  }else{
   bolts.push({x:demon.x-80,y:FLOOR-235,vx:-9,vy:0,r:20,life:2.8,type:'dark',hit:false});
@@ -2284,6 +2300,8 @@ function fireBossAttack(){
 }
 
 function update(dt){
+ const frame=dt*FRAME_RATE;
+
  if(victoryActive){
   victoryTime+=dt;
   for(const p of victoryPixels){
@@ -2326,9 +2344,12 @@ function update(dt){
  const right=keys.right||keys.ArrowRight||keys.d||keys.D;
  player.vx=(right?4.8:0)-(left?4.8:0);
  if(player.vx)player.face=player.vx>0?1:-1;
- player.x=clamp(player.x+player.vx,65,650);
+
+ player.x=clamp(player.x+player.vx*frame,65,650);
  player.walk+=Math.abs(player.vx)*dt*.12;
- player.vy+=.72;player.y+=player.vy;
+
+ player.vy+=.72*frame;
+ player.y+=player.vy*frame;
  if(player.y>FLOOR){player.y=FLOOR;player.vy=0}
 
  demon.wait-=dt;
@@ -2339,34 +2360,44 @@ function update(dt){
  }
 
  for(const b of bolts){
-  b.x+=b.vx;b.y+=b.vy;b.life-=dt;
+  b.x+=b.vx*frame;
+  b.y+=b.vy*frame;
+  b.life-=dt;
   if(!b.hit&&Math.abs(b.x-player.x)<48&&Math.abs(b.y-(player.y-75))<58){
    damagePlayer(b.type==='dark'?18:14);b.hit=true;b.life=0;
   }
  }
  if(scythe){
-  scythe.x+=scythe.vx;scythe.spin+=.3;scythe.life-=dt;
+  scythe.x+=scythe.vx*frame;
+  scythe.spin+=.3*frame;
+  scythe.life-=dt;
   if(!scythe.hit&&Math.abs(scythe.x-demon.x)<85){
    scythe.hit=true;damageDemon(38);burst(demon.x,FLOOR-150,'#ff3156',30,8);
   }
   if(scythe.life<=0||scythe.x<0||scythe.x>W+100)scythe=null;
  }
  if(horse){
-  horse.x+=horse.vx;horse.frame+=dt*13;horse.life-=dt;
+  horse.x+=horse.vx*frame;
+  horse.frame+=dt*13;
+  horse.life-=dt;
   if(!horse.hit&&Math.abs(horse.x-demon.x)<90){
    horse.hit=true;damageDemon(48);burst(demon.x,FLOOR-60,'#c7ff60',35,8);
   }
   if(horse.life<=0||horse.x<0||horse.x>W+100)horse=null;
  }
  if(dragon){
-  dragon.x+=dragon.vx;dragon.frame+=dt*10;dragon.life-=dt;
+  dragon.x+=dragon.vx*frame;
+  dragon.frame+=dt*10;
+  dragon.life-=dt;
   if(!dragon.hit&&Math.abs(dragon.x-demon.x)<95){
    dragon.hit=true;damageDemon(42);burst(demon.x,FLOOR-100,'#b6ff00',30,8);
   }
   if(dragon.life<=0||dragon.x<0||dragon.x>W+100)dragon=null;
  }
  if(orb){
-  orb.x+=orb.vx;orb.life-=dt;orb.r=22+Math.sin(time*12)*5;
+  orb.x+=orb.vx*frame;
+  orb.life-=dt;
+  orb.r=22+Math.sin(time*12)*5;
   if(!orb.hit&&Math.abs(orb.x-demon.x)<90){
    orb.hit=true;damageDemon(115);
    burst(demon.x,FLOOR-155,'#d68aff',70,12);
@@ -2385,7 +2416,13 @@ function update(dt){
  bolts=bolts.filter(b=>b.life>0);
  lightnings=lightnings.filter(l=>l.life>0);
  effects.forEach(e=>e.life-=dt);effects=effects.filter(e=>e.life>0);
- particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.life-=dt});
+
+ particles.forEach(p=>{
+  p.x+=p.vx*frame;
+  p.y+=p.vy*frame;
+  p.vy+=.09*frame;
+  p.life-=dt;
+ });
  particles=particles.filter(p=>p.life>0);
  shake=Math.max(0,shake-dt*25);
  hud();
@@ -2396,7 +2433,6 @@ function background(){
  sky.addColorStop(0,'#090515');sky.addColorStop(.55,'#1c0c2b');sky.addColorStop(1,'#08050d');
  c.fillStyle=sky;c.fillRect(0,0,W,H);
 
- // Leuchtender Sichelmond
  c.save();
  c.shadowBlur=65;c.shadowColor='#c18cff';
  const glow=c.createRadialGradient(930,180,8,930,180,165);
@@ -2551,12 +2587,16 @@ function drawOrb(){
  c.restore();
 }
 function drawLightning(l){
- c.save();c.globalAlpha=clamp(l.life/l.max,0,1);
+ c.save();
+ c.globalAlpha=clamp(l.life/l.max,0,1);
  const color=l.enemy?'#ff3156':'#b6ff00';
  c.shadowBlur=25;c.shadowColor=color;c.strokeStyle=color;c.lineWidth=7;
- c.beginPath();let x=l.x,y=25;c.moveTo(x,y);
- while(y<FLOOR-30){y+=rand(35,75);x+=rand(-38,38);c.lineTo(x,y)}
- c.stroke();c.strokeStyle='#efffd0';c.lineWidth=2;c.stroke();c.restore();
+ c.beginPath();
+ c.moveTo(l.x,25);
+ for(const point of l.segments)c.lineTo(point.x,point.y);
+ c.stroke();
+ c.strokeStyle='#efffd0';c.lineWidth=2;c.stroke();
+ c.restore();
 }
 function drawEffects(){
  for(const e of effects){
@@ -2610,7 +2650,6 @@ function victorySky(t){
  g.addColorStop(1,`rgb(${low.join(',')})`);
  c.fillStyle=g;c.fillRect(0,0,W,H);
 
- // Sterne verschwinden beim Sonnenaufgang
  c.save();c.globalAlpha=1-dawn;
  for(let i=0;i<100;i++){
   const x=(i*173)%W,y=(i*97)%470;
@@ -2619,7 +2658,6 @@ function victorySky(t){
  }
  c.restore();
 
- // Sonnenaufgang
  const sunProgress=smooth((t-17)/10);
  const sunX=875,sunY=lerp(600,265,sunProgress);
  c.save();
@@ -2633,7 +2671,6 @@ function victorySky(t){
  c.fillStyle=sun;c.beginPath();c.arc(sunX,sunY,105,0,Math.PI*2);c.fill();
  c.restore();
 
- // Ferne Hügel
  c.fillStyle=dawn>0?'#547c72':'#160d22';
  c.globalAlpha=lerp(1,.9,dawn);
  c.beginPath();c.moveTo(0,570);
@@ -2641,7 +2678,6 @@ function victorySky(t){
  c.lineTo(W,FLOOR);c.lineTo(0,FLOOR);c.fill();
  c.globalAlpha=1;
 
- // Boden
  const ground=c.createLinearGradient(0,FLOOR,0,H);
  ground.addColorStop(0,dawn>0?'#52764b':'#24112c');
  ground.addColorStop(1,dawn>0?'#294a36':'#10091b');
@@ -2655,7 +2691,6 @@ function drawTree(x,scale,phase,t){
  if(growth<=0)return;
  c.save();c.translate(x,FLOOR);c.scale(scale,scale);
  c.globalAlpha=growth;
- // Stamm und Äste
  c.strokeStyle='#54352d';c.lineWidth=24;c.lineCap='round';
  c.beginPath();c.moveTo(0,0);c.lineTo(0,-190);c.stroke();
  c.lineWidth=13;
@@ -2664,7 +2699,6 @@ function drawTree(x,scale,phase,t){
  c.beginPath();c.moveTo(-35,-160);c.lineTo(-95,-175);c.stroke();
  c.beginPath();c.moveTo(42,-185);c.lineTo(110,-195);c.stroke();
 
- // Blütenwolken
  const clusters=[
   [-70,-215,48],[-105,-175,38],[-25,-245,48],
   [45,-245,48],[92,-220,45],[110,-185,35],[0,-190,53]
@@ -2695,7 +2729,6 @@ function drawBird(x,y,s,flap){
 }
 
 function drawVictoryBloody(t){
- // Großaufnahme von Bloody als Sieger
  const entrance=smooth(t/2.5);
  const scale=lerp(1.25,2.25,entrance);
  const bob=Math.sin(t*2.1)*3;
@@ -2703,7 +2736,6 @@ function drawVictoryBloody(t){
  c.translate(365,690+bob);
  c.scale(scale,scale);
 
- // Mantel-Silhouette
  c.fillStyle='#090812';c.shadowBlur=35;c.shadowColor='#a855f7';
  c.beginPath();
  c.moveTo(-30,-160);c.lineTo(-75,-130);c.lineTo(-105,-10);
@@ -2711,31 +2743,25 @@ function drawVictoryBloody(t){
  c.lineTo(20,-5);c.lineTo(55,-35);c.lineTo(95,-8);
  c.lineTo(75,-130);c.lineTo(30,-160);c.closePath();c.fill();
 
- // Beine
  c.fillStyle='#171421';c.fillRect(-35,-45,28,44);c.fillRect(8,-45,28,44);
  c.fillStyle='#75618c';c.fillRect(-42,-8,39,12);c.fillRect(4,-8,39,12);
 
- // Brustpanzer
  c.fillStyle='#292238';c.strokeStyle='#9c67c9';c.lineWidth=3;
  c.beginPath();c.moveTo(-45,-160);c.lineTo(45,-160);c.lineTo(52,-55);
  c.lineTo(0,-38);c.lineTo(-52,-55);c.closePath();c.fill();c.stroke();
  c.fillStyle='#a855f7';c.shadowBlur=22;c.shadowColor='#a855f7';
  c.beginPath();c.moveTo(0,-145);c.lineTo(22,-105);c.lineTo(0,-70);c.lineTo(-22,-105);c.closePath();c.fill();
 
- // Schultern
  c.fillStyle='#403052';c.strokeStyle='#b18bce';c.lineWidth=3;
  c.beginPath();c.moveTo(-45,-155);c.lineTo(-78,-137);c.lineTo(-65,-100);c.lineTo(-32,-115);c.fill();c.stroke();
  c.beginPath();c.moveTo(45,-155);c.lineTo(78,-137);c.lineTo(65,-100);c.lineTo(32,-115);c.fill();c.stroke();
 
- // Kopf und Kapuze
  c.fillStyle='#100c19';c.beginPath();c.moveTo(-37,-177);c.lineTo(-30,-225);c.lineTo(0,-245);c.lineTo(30,-225);c.lineTo(37,-177);c.lineTo(0,-160);c.closePath();c.fill();
  c.fillStyle='#21152e';c.beginPath();c.moveTo(-39,-207);c.lineTo(-48,-247);c.lineTo(0,-266);c.lineTo(48,-247);c.lineTo(39,-207);c.lineTo(0,-222);c.closePath();c.fill();
  c.strokeStyle='#a855f7';c.lineWidth=3;c.stroke();
 
- // Gesicht im Schatten
  c.fillStyle='#05040a';c.beginPath();c.ellipse(0,-202,28,22,0,0,Math.PI*2);c.fill();
 
- // Leuchtende Augen
  const eyePower=.6+.4*Math.sin(t*5);
  c.shadowBlur=45*eyePower;c.shadowColor='#c05cff';
  c.fillStyle='#e6aaff';
@@ -2744,18 +2770,15 @@ function drawVictoryBloody(t){
  c.shadowBlur=65*eyePower;c.fillStyle='#fff';
  c.fillRect(-17,-202,5,3);c.fillRect(12,-202,5,3);
 
- // Krone / Rüstungsspitzen
  c.fillStyle='#9d5bd0';c.shadowBlur=20;
  c.beginPath();c.moveTo(-32,-225);c.lineTo(-45,-260);c.lineTo(-17,-240);
  c.lineTo(0,-273);c.lineTo(17,-240);c.lineTo(45,-260);c.lineTo(32,-225);c.fill();
 
- // Arme
  c.strokeStyle='#393047';c.lineWidth=19;c.lineCap='round';
  c.beginPath();c.moveTo(-42,-145);c.lineTo(-66,-88);c.stroke();
  c.beginPath();c.moveTo(42,-145);c.lineTo(66,-88);c.stroke();
  c.restore();
 
- // Violette Energie um Bloody
  c.save();c.globalAlpha=.2+.18*Math.sin(t*3);
  c.strokeStyle='#c875ff';c.shadowBlur=40;c.shadowColor='#a855f7';c.lineWidth=4;
  c.beginPath();c.ellipse(365,510,150,260,0,0,Math.PI*2);c.stroke();
@@ -2773,28 +2796,23 @@ function drawFallenDemon(t){
  const sc=1-dissolve*.15;
  c.scale(sc,sc);
 
- // Schatten am Boden
  c.fillStyle='#09070d';c.beginPath();c.ellipse(0,0,110,24,0,0,Math.PI*2);c.fill();
 
- // Körper liegt seitlich
  c.fillStyle='#210817';c.strokeStyle='#74172e';c.lineWidth=5;
  c.beginPath();c.moveTo(-95,-40);c.lineTo(-65,-125);c.lineTo(10,-155);
  c.lineTo(80,-115);c.lineTo(105,-30);c.lineTo(55,-5);c.lineTo(-55,-5);c.closePath();c.fill();c.stroke();
 
- // Kopf
  c.fillStyle='#0d0710';c.beginPath();c.ellipse(75,-135,45,38,-.3,0,Math.PI*2);c.fill();
  c.strokeStyle='#8b1837';c.lineWidth=7;
  c.beginPath();c.moveTo(55,-158);c.lineTo(20,-230);c.lineTo(65,-183);c.stroke();
  c.beginPath();c.moveTo(92,-158);c.lineTo(135,-222);c.lineTo(110,-168);c.stroke();
 
- // Arme und Beine
  c.strokeStyle='#270a17';c.lineWidth=25;c.lineCap='round';
  c.beginPath();c.moveTo(-45,-75);c.lineTo(-125,-25);c.stroke();
  c.beginPath();c.moveTo(30,-65);c.lineTo(135,-30);c.stroke();
  c.beginPath();c.moveTo(-45,-15);c.lineTo(-100,35);c.stroke();
  c.beginPath();c.moveTo(35,-15);c.lineTo(110,25);c.stroke();
 
- // Augen gehen aus
  c.globalAlpha=(1-dissolve)*Math.max(0,1-(t-5)/5);
  c.fillStyle='#ff174f';c.shadowBlur=30;c.shadowColor='#ff174f';
  c.fillRect(61,-143,13,5);c.fillRect(91,-143,13,5);
@@ -2830,12 +2848,10 @@ function drawVictoryScene(){
  const t=victoryTime;
  victorySky(t);
 
- // Blütenbäume wachsen in die Szene
  drawTree(45,.9,0,t);
  drawTree(1130,1.05,1.1,t);
  drawTree(1010,.62,2,t);
 
- // Die Sonne und die Vögel erscheinen
  const birdsIn=smooth((t-22)/3);
  for(let i=0;i<7;i++){
   const bx=((t*48+i*180)%1450)-100;
@@ -2845,14 +2861,11 @@ function drawVictoryScene(){
  }
  c.globalAlpha=1;
 
- // Bloody bleibt groß im Vordergrund
  drawVictoryBloody(t);
 
- // Dämon fällt und zerfällt
  if(t<17)drawFallenDemon(t);
  drawDemonPixels(t);
 
- // Blütenblätter wehen durch die Szene
  const petalFade=smooth((t-22)/3);
  if(petalFade>0){
   for(const p of victoryPetals){
@@ -2864,7 +2877,6 @@ function drawVictoryScene(){
   }
  }
 
- // Lichtstrahlen am Morgen
  const sunFade=smooth((t-23)/4);
  if(sunFade>0){
   c.save();c.globalAlpha=sunFade*.14;
@@ -2877,7 +2889,6 @@ function drawVictoryScene(){
   c.restore();
  }
 
- // Lichtblende beim Übergang von Nacht zu Tag
  const flash=Math.max(0,1-Math.abs(t-17.5)/1.2);
  if(flash>0){
   c.fillStyle=`rgba(255,244,215,${flash*.22})`;
@@ -2886,18 +2897,13 @@ function drawVictoryScene(){
 
  drawVictoryText(t);
 
- // Dezente Zeit-Anzeige während des Clips
  c.save();c.globalAlpha=.55;c.fillStyle='#fff';c.font='12px Arial';c.textAlign='right';
  c.fillText('THE NEW DAWN',1165,35);
  c.restore();
 }
 
 function draw(){
- if(victoryActive){
-  drawVictoryScene();
-  return;
- }
- if(victoryFinished){
+ if(victoryActive||victoryFinished){
   drawVictoryScene();
   return;
  }
@@ -2913,10 +2919,23 @@ function draw(){
  c.restore();
 }
 
+/* 
+   Render-Schleife:
+   dt wird in Sekunden gemessen.
+   Die Bewegungen werden mit dt * 60 skaliert.
+   So bleibt die Geschwindigkeit bei 30, 60 oder 120 FPS vergleichbar.
+*/
 function loop(stamp){
  if(!root.isConnected)return;
- const dt=Math.min(.033,(stamp-last)/1000||0);last=stamp;
- update(dt);draw();requestAnimationFrame(loop);
+
+ const elapsed=last?Math.max(0,(stamp-last)/1000):0;
+ const dt=Math.min(.05,elapsed);
+ last=stamp;
+
+ update(dt);
+ draw();
+
+ requestAnimationFrame(loop);
 }
 
 root.querySelectorAll('[data-act]').forEach(btn=>{
