@@ -1985,7 +1985,6 @@ lock.style.transform = `scale(${1 + Math.sin(Date.now() / 300) * 0.05})`;
 </script>
 </body>
 
-
 <div id="bb-last-reckoning">
 <style>
 #bb-last-reckoning{
@@ -2007,37 +2006,256 @@ lock.style.transform = `scale(${1 + Math.sin(Date.now() / 300) * 0.05})`;
  to{box-shadow:0 0 17px #c46aff,0 0 42px rgba(168,85,247,.65),inset 0 0 20px rgba(168,85,247,.2);border-color:#e0a7ff}
 }
 #bb-last-reckoning *{box-sizing:border-box}
-#bb-last-reckoning .top{padding:14px;background:#10091a;display:flex;justify-content:space-between;align-items:center}
-#bb-last-reckoning .heading{font-size:clamp(14px,3vw,22px);font-weight:1000;color:#e5c4ff;text-shadow:0 0 15px #a855f7}
-#bb-last-reckoning .sub{font-size:9px;color:#a995b9}
-#bb-last-reckoning .hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:#0d0813}
-#bb-last-reckoning .stat{display:flex;justify-content:space-between;font-size:11px;font-weight:bold;margin-bottom:5px}
-#bb-last-reckoning .bar{height:11px;background:#302039;border-radius:20px;overflow:hidden;border:1px solid #573b67}
-#bb-last-reckoning .fill{height:100%;width:100%;background:linear-gradient(90deg,#7523c4,#e0a7ff);box-shadow:0 0 12px #a855f7;transition:width .15s}
-#bb-last-reckoning .bossfill{background:linear-gradient(90deg,#8c102b,#ff3156);box-shadow:0 0 12px #ff294f}
-#bb-last-reckoning .charge{padding:9px 13px 13px;background:#0d0813}
-#bb-last-reckoning .stage{width:100%;aspect-ratio:1.43;min-height:290px;max-height:680px;position:relative;overflow:hidden;border-block:1px solid #48245e}
-#bb-last-reckoning canvas{width:100%;height:100%;display:block}
-#bb-last-reckoning .controls{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:12px;background:#10091a}
-#bb-last-reckoning button{font-family:Arial,sans-serif;cursor:pointer;touch-action:none}
-#bb-last-reckoning .btn{min-width:0;min-height:57px;border-radius:11px;border:1px solid #67418a;background:linear-gradient(145deg,#24122f,#100a18);color:#eee0ff;font-size:10px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+
+#bb-last-reckoning .top{
+ padding:14px;
+ background:#10091a;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+#bb-last-reckoning .heading{
+ font-size:clamp(14px,3vw,22px);
+ font-weight:1000;
+ color:#e5c4ff;
+ text-shadow:0 0 15px #a855f7;
+}
+#bb-last-reckoning .sub{
+ font-size:9px;
+ color:#a995b9;
+ white-space:nowrap;
+}
+#bb-last-reckoning .hud{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ padding:12px;
+ background:#0d0813;
+}
+#bb-last-reckoning .stat{
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ font-weight:bold;
+ margin-bottom:5px;
+}
+#bb-last-reckoning .bar{
+ height:11px;
+ background:#302039;
+ border-radius:20px;
+ overflow:hidden;
+ border:1px solid #573b67;
+}
+#bb-last-reckoning .fill{
+ height:100%;
+ width:100%;
+ background:linear-gradient(90deg,#7523c4,#e0a7ff);
+ box-shadow:0 0 12px #a855f7;
+ transition:width .15s;
+}
+#bb-last-reckoning .bossfill{
+ background:linear-gradient(90deg,#8c102b,#ff3156);
+ box-shadow:0 0 12px #ff294f;
+}
+#bb-last-reckoning .charge{
+ padding:9px 13px 13px;
+ background:#0d0813;
+}
+
+/* SPIELFELD */
+#bb-last-reckoning .stage{
+ width:100%;
+ aspect-ratio:1.43;
+ min-height:0;
+ max-height:680px;
+ position:relative;
+ overflow:hidden;
+ border-block:1px solid #48245e;
+}
+#bb-last-reckoning canvas{
+ width:100%;
+ height:100%;
+ display:block;
+}
+
+#bb-last-reckoning .controls{
+ display:grid;
+ grid-template-columns:repeat(6,1fr);
+ gap:7px;
+ padding:12px;
+ background:#10091a;
+}
+#bb-last-reckoning button{
+ font-family:Arial,sans-serif;
+ cursor:pointer;
+ touch-action:none;
+}
+#bb-last-reckoning .btn{
+ min-width:0;
+ min-height:57px;
+ border-radius:11px;
+ border:1px solid #67418a;
+ background:linear-gradient(145deg,#24122f,#100a18);
+ color:#eee0ff;
+ font-size:10px;
+ font-weight:900;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+}
 #bb-last-reckoning .btn b{font-size:21px}
 #bb-last-reckoning .red{border-color:#b52e4b;color:#ff9bad}
 #bb-last-reckoning .green{border-color:#79a900;color:#d9ff7c}
 #bb-last-reckoning .shield{border-color:#398eaa;color:#a8efff}
-#bb-last-reckoning .special{grid-column:span 2;border-color:#9145c8;color:#e5c4ff}
-#bb-last-reckoning .special.ready{background:linear-gradient(145deg,#7426ae,#351052);color:white;animation:bbPulse .65s infinite alternate}
-@keyframes bbPulse{to{filter:brightness(1.8);box-shadow:0 0 25px #e4b7ff,0 0 55px #a855f7}}
-#bb-last-reckoning .help{padding:0 13px 13px;background:#10091a;color:#aa98b6;font-size:10px;line-height:1.5}
-#bb-last-reckoning .overlay{display:none;position:absolute;inset:0;background:#080510ed;z-index:5;align-items:center;justify-content:center;text-align:center}
+#bb-last-reckoning .special{
+ grid-column:span 2;
+ border-color:#9145c8;
+ color:#e5c4ff;
+}
+#bb-last-reckoning .special.ready{
+ background:linear-gradient(145deg,#7426ae,#351052);
+ color:white;
+ animation:bbPulse .65s infinite alternate;
+}
+@keyframes bbPulse{
+ to{filter:brightness(1.8);box-shadow:0 0 25px #e4b7ff,0 0 55px #a855f7}
+}
+#bb-last-reckoning .help{
+ padding:0 13px 13px;
+ background:#10091a;
+ color:#aa98b6;
+ font-size:10px;
+ line-height:1.5;
+}
+#bb-last-reckoning .overlay{
+ display:none;
+ position:absolute;
+ inset:0;
+ background:#080510ed;
+ z-index:5;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
 #bb-last-reckoning .overlay.show{display:flex}
-#bb-last-reckoning .overlay h2{font-size:38px;color:#e5c4ff;text-shadow:0 0 20px #a855f7}
-#bb-last-reckoning .restart{padding:12px 25px;border:1px solid #d59bff;border-radius:10px;background:#381451;color:white;font-weight:bold}
+#bb-last-reckoning .overlay h2{
+ font-size:38px;
+ color:#e5c4ff;
+ text-shadow:0 0 20px #a855f7;
+}
+#bb-last-reckoning .restart{
+ padding:12px 25px;
+ border:1px solid #d59bff;
+ border-radius:10px;
+ background:#381451;
+ color:white;
+ font-weight:bold;
+}
+
+/* =====================================================
+   MOBILE OPTIMIERUNG
+===================================================== */
 @media(max-width:520px){
- #bb-last-reckoning{width:100%;max-width:none}
- #bb-last-reckoning .stage{aspect-ratio:1.15;min-height:280px}
- #bb-last-reckoning .controls{grid-template-columns:repeat(3,1fr)}
- #bb-last-reckoning .special{grid-column:span 3}
+
+ #bb-last-reckoning{
+  width:calc(100% - 20px);
+  max-width:none;
+  margin:75px auto 18px;
+  border-radius:13px;
+ }
+
+ #bb-last-reckoning .top{
+  padding:10px 11px;
+  gap:5px;
+ }
+
+ #bb-last-reckoning .heading{
+  font-size:clamp(12px,3.5vw,17px);
+  line-height:1.2;
+ }
+
+ #bb-last-reckoning .sub{
+  font-size:8px;
+ }
+
+ #bb-last-reckoning .hud{
+  gap:8px;
+  padding:9px;
+ }
+
+ #bb-last-reckoning .stat{
+  font-size:9px;
+  margin-bottom:4px;
+ }
+
+ #bb-last-reckoning .bar{
+  height:9px;
+ }
+
+ #bb-last-reckoning .charge{
+  padding:8px 10px 10px;
+ }
+
+ /* Korrektes Seitenverhältnis statt gestrecktem Hochformat */
+ #bb-last-reckoning .stage{
+  aspect-ratio:1.43;
+  min-height:0;
+  max-height:none;
+  height:auto;
+ }
+
+ #bb-last-reckoning .controls{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  padding:9px;
+ }
+
+ #bb-last-reckoning .btn{
+  min-height:48px;
+  border-radius:9px;
+  font-size:9px;
+  gap:3px;
+  padding:5px 2px;
+ }
+
+ #bb-last-reckoning .btn b{
+  font-size:18px;
+ }
+
+ #bb-last-reckoning .special{
+  grid-column:span 3;
+  min-height:46px;
+ }
+
+ #bb-last-reckoning .help{
+  padding:0 10px 10px;
+  font-size:9px;
+  line-height:1.45;
+ }
+
+ #bb-last-reckoning .overlay h2{
+  font-size:29px;
+ }
+
+ #bb-last-reckoning .restart{
+  padding:10px 20px;
+  font-size:12px;
+ }
+}
+
+/* Sehr schmale Smartphones */
+@media(max-width:360px){
+ #bb-last-reckoning{
+  width:calc(100% - 14px);
+  margin-top:65px;
+ }
+ #bb-last-reckoning .heading{font-size:12px}
+ #bb-last-reckoning .sub{font-size:7px}
+ #bb-last-reckoning .controls{gap:4px;padding:7px}
+ #bb-last-reckoning .btn{min-height:44px;font-size:8px}
 }
 </style>
 
@@ -2082,6 +2300,7 @@ lock.style.transform = `scale(${1 + Math.sin(Date.now() / 300) * 0.05})`;
  <button class="btn green" data-act="green"><b>✧</b>GREEN ATTACK</button>
  <button class="btn special" id="bbvoidButton" data-act="void"><b>✦</b><span id="bbvoidText">VOID CORE — CHARGING</span></button>
 </div>
+
 <div class="help">
  A/D oder Pfeiltasten: Bewegung · W/↑: Springen · J/Leertaste: Rot · K: Grün · S: Schild · E: Void Core.
  Der Schutzschild hält 10 Sekunden. Danach beträgt die Abklingzeit 30 Sekunden.
@@ -2182,14 +2401,12 @@ function playVictoryMusic(){
   audio=audio||new(window.AudioContext||window.webkitAudioContext)();
   if(audio.state==='suspended')audio.resume();
 
-  /* Sanfter, atmosphärischer Beginn */
   const opening=[
    [130.81,0,3.8],[196,0,3.8],[261.63,0,3.8],
    [164.81,3.5,3.5],[246.94,3.5,3.5],[329.63,3.5,3.5]
   ];
   opening.forEach(n=>victoryNote(n[0],n[1],n[2],.018,'sine'));
 
-  /* Aufsteigende Melodie */
   const melody=[
    [261.63,1.0,.8],[329.63,2.0,.8],[392,3.0,1.1],
    [523.25,4.5,1.0],[392,5.7,.8],[329.63,6.7,.9],
@@ -2204,7 +2421,6 @@ function playVictoryMusic(){
   ];
   melody.forEach((n,i)=>victoryNote(n[0],n[1],n[2],i>14?.035:.027,'triangle'));
 
-  /* Tiefe, warme Akkorde */
   const chords=[
    [130.81,7.5,3.5],[164.81,7.5,3.5],[196,7.5,3.5],
    [146.83,11,3.5],[220,11,3.5],[261.63,11,3.5],
@@ -2215,12 +2431,10 @@ function playVictoryMusic(){
   ];
   chords.forEach(n=>victoryNote(n[0],n[1],n[2],.017,'sine'));
 
-  /* Glockenartige Akzente */
   [[523.25,2.5],[659.25,6.2],[783.99,10.5],[1046.5,14.8],
    [1174.66,18.5],[1318.51,22.5],[1567.98,26],[1046.5,29]]
    .forEach(n=>victoryNote(n[0],n[1],1.2,.018,'sine'));
 
-  /* Dramatische Klangakzente passend zur Szene */
   victoryNote(65,0,2.2,.055,'sine');
   victoryNote(98,5,1.6,.035,'triangle');
   victoryNote(73.42,10.5,2,.04,'sine');
@@ -3069,7 +3283,6 @@ requestAnimationFrame(loop);
 })();
 </script>
 </div>
-
 
 <!-- =============================== -->
 <!-- HC-3B: Organisches Herzmodul -->
